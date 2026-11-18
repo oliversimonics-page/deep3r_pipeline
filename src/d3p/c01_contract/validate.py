@@ -17,7 +17,8 @@ def _rigid_problem(m, name):
     return None
 
 
-def validate_recording(rec, max_scan_dt=0.10, require_sector=False):
+def validate_recording(rec, max_scan_dt=0.10, require_sector=False, min_image_fps=None):
+    """min_image_fps: set to 25 for new recordings (the plan requires MJPG 30 fps); leave None for the legacy 7 fps recordings."""
     problems = []
     if not rec.frames:
         return ["recording has no frames"]
@@ -54,6 +55,10 @@ def validate_recording(rec, max_scan_dt=0.10, require_sector=False):
             problems.append(f"{tag}: |scan_dt_header| = {abs(f.scan_dt_header):.3f} s exceeds {max_scan_dt} s")
         if require_sector and not np.isfinite(f.scan_dt_sector):
             problems.append(f"{tag}: sector time not available")
+    if min_image_fps and len(rec.frames) > 1:
+        fps = 1.0 / float(np.median(np.diff([f.t for f in rec.frames])))
+        if fps < min_image_fps:
+            problems.append(f"image rate {fps:.2f} fps is below the required {min_image_fps} fps")
     cam = rec.camera
     if cam is not None:
         K = np.asarray(cam.K, float)

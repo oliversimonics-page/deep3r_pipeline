@@ -6,6 +6,9 @@ version: 1
 project:
   name: deep3r_pipeline
 
+contract:             # C1
+  min_image_fps: 25.0 # new recordings must be near 30 fps (MJPG); the 2026-11-04 recordings (7.08 fps) are legacy and exempt
+
 windowing:            # C4
   window: 32          # keyframes per VGGT window (measured earlier: fits a Titan RTX)
   overlap: 8

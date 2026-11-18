@@ -101,3 +101,16 @@ def test_legacy_npz_loads_into_a_valid_recording(tmp_path):
     assert validate_recording(rec) == [] and len(rec.frames) == n
     assert np.isclose(se3.yaw_of(rec.frames[3].T_map_base), 0.15) and np.isclose(rec.frames[3].T_map_base[0, 3], 0.3)
     assert np.isclose(rec.frames[0].scan.angle_increment, 2 * np.pi / nb, atol=1e-6)
+
+
+def test_image_rate_requirement_for_new_recordings():
+    r = good_recording()                                    # 10 Hz
+    assert validate_recording(r) == []                      # no requirement by default (legacy recordings)
+    assert validate_recording(r, min_image_fps=8) == []
+    problems = validate_recording(r, min_image_fps=25)
+    assert problems and "below the required 25" in problems[0]
+
+
+def test_image_rate_check_needs_more_than_one_frame():
+    r = Recording(frames=[good_frame(0)])
+    assert validate_recording(r, min_image_fps=25) == []

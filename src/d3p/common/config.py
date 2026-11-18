@@ -9,6 +9,7 @@ import yaml
 SCHEMA = {
     "version": int,
     "project": {"name": str},
+    "contract": {"min_image_fps": float},
     "windowing": {"window": int, "overlap": int, "min_spread_m": float},
     "geometry": {
         "hfov_deg": float, "vfov_deg": float, "image_width": int, "image_height": int,
