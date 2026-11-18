@@ -1,0 +1,68 @@
+"""Strict configuration loading: unknown keys, missing keys and wrong types are errors, never silently ignored."""
+
+import hashlib
+import json
+from pathlib import Path
+
+import yaml
+
+SCHEMA = {
+    "version": int,
+    "project": {"name": str},
+    "windowing": {"window": int, "overlap": int, "min_spread_m": float},
+    "geometry": {
+        "hfov_deg": float, "vfov_deg": float, "image_width": int, "image_height": int,
+        "lidar_height_m": float, "camera_height_m": float,
+        "camera_delta_pitch_deg": float, "camera_delta_roll_deg": float,
+    },
+    "scale_pose": {"min_spread_m": float},
+    "evaluation": {"slab_half_m": float, "min_range_m": float, "tolerance": float},
+}
+
+
+class ConfigError(ValueError):
+    pass
+
+
+def _check(node, schema, path):
+    if isinstance(schema, dict):
+        if not isinstance(node, dict):
+            raise ConfigError(f"{path or '<root>'}: expected a mapping, got {type(node).__name__}")
+        missing = sorted(set(schema) - set(node))
+        unknown = sorted(set(node) - set(schema))
+        if missing:
+            raise ConfigError(f"{path or '<root>'}: missing keys {missing}")
+        if unknown:
+            raise ConfigError(f"{path or '<root>'}: unknown keys {unknown}")
+        for key, sub in schema.items():
+            _check(node[key], sub, f"{path}.{key}" if path else key)
+        return
+    ok = isinstance(node, schema) and not isinstance(node, bool) if schema in (int, float) else isinstance(node, schema)
+    if schema is float and isinstance(node, int) and not isinstance(node, bool):
+        ok = True
+    if not ok:
+        raise ConfigError(f"{path}: expected {schema.__name__}, got {type(node).__name__} ({node!r})")
+
+
+def validate(cfg, schema=SCHEMA):
+    _check(cfg, schema, "")
+    return cfg
+
+
+def load_config(path, schema=SCHEMA):
+    with open(path, "r", encoding="utf-8") as fh:
+        cfg = yaml.safe_load(fh)
+    return validate(cfg, schema)
+
+
+def config_hash(cfg):
+    """Stable hash of a configuration, independent of key order and of 1 vs 1.0."""
+    def norm(x):
+        if isinstance(x, dict):
+            return {k: norm(v) for k, v in sorted(x.items())}
+        if isinstance(x, bool):
+            return x
+        if isinstance(x, (int, float)):
+            return float(x)
+        return x
+    return hashlib.sha256(json.dumps(norm(cfg), sort_keys=True).encode()).hexdigest()[:16]

@@ -1,0 +1,30 @@
+# Every threshold of the pipeline lives here, versioned with the code.
+# Rule (plan, page 9): thresholds are measured first and fixed afterwards; they are not adjusted to make a gate pass.
+# Values marked "measured earlier" come from the 2026-11-04/11 recordings (see the wiki); "proposed" are starting points.
+version: 1
+
+project:
+  name: deep3r_pipeline
+
+windowing:            # C4
+  window: 32          # keyframes per VGGT window (measured earlier: fits a Titan RTX)
+  overlap: 8
+  min_spread_m: 0.10  # camera-centre spread needed for the pose-based scale (MIN_SPREAD in the old scripts)
+
+geometry:             # C2
+  hfov_deg: 47.7      # measured on the C270
+  vfov_deg: 27.9
+  image_width: 1280
+  image_height: 720
+  lidar_height_m: 0.132     # scan plane above the floor (URDF base_scan 0.122 + base_link 0.01)
+  camera_height_m: 0.23
+  camera_delta_pitch_deg: 6.57   # measured offset to the neck model
+  camera_delta_roll_deg: -3.06
+
+scale_pose:           # C6
+  min_spread_m: 0.10
+
+evaluation:           # C3
+  slab_half_m: 0.03       # +-3 cm slab around the LiDAR plane
+  min_range_m: 0.25       # drops returns from the robot body
+  tolerance: 0.20         # +-20 % agreement band
