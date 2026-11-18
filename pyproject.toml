@@ -12,6 +12,7 @@ dependencies = ["numpy", "pyyaml"]
 [project.optional-dependencies]
 dev = ["pytest"]
 bag = ["rosbags"]
+vision = ["opencv-python-headless"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
