@@ -1,0 +1,7 @@
+version: 1
+notes:
+  what: VGGT-Omega 1B, 512 px, facebook/VGGT-Omega (CC-BY-NC)
+files:
+- path: vggt_omega_1b_512.pt
+  size: 4576706117
+  sha256: c02da418b18bb01d0392598d3f6147366bcde1bb70fd08a5e3bf7925b0667934
