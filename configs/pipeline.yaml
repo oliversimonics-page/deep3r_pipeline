@@ -7,7 +7,7 @@ project:
   name: deep3r_pipeline
 
 contract:             # C1
-  min_image_fps: 25.0 # new recordings must be near 30 fps (MJPG); the 2026-11-04 recordings (7.08 fps) are legacy and exempt
+  min_image_fps: 7.0  # DECISIONS.md 2026-11-18: ~7.5 fps recordings are accepted (30 fps desirable, not required); legacy 7.06-7.09, room_1512 7.49
 
 windowing:            # C4
   window: 32          # keyframes per VGGT window (measured earlier: fits a Titan RTX)

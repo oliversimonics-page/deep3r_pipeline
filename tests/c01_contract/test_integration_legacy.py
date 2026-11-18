@@ -9,6 +9,9 @@ import pytest
 
 from d3p.c01_contract.legacy import from_legacy_npz
 from d3p.c01_contract.validate import validate_recording
+from d3p.common.config import load_config
+
+CFG = load_config(os.path.join(os.path.dirname(__file__), "..", "..", "configs", "pipeline.yaml"))
 
 FRAMES = os.environ.get("D3P_FRAMES", os.path.expanduser("~/deep3r_replay/frames"))
 FILES = sorted(glob.glob(os.path.join(FRAMES, "rosbag2_*.npz")))
@@ -29,6 +32,11 @@ def test_every_recording_satisfies_the_contract(recordings):
 
 def test_frame_counts_match_the_earlier_extraction(recordings):
     assert {k: len(v.frames) for k, v in recordings.items()} == PINNED
+
+
+def test_image_rate_meets_the_configured_minimum(recordings):
+    for name, rec in recordings.items():
+        assert validate_recording(rec, min_image_fps=CFG["contract"]["min_image_fps"]) == [], name
 
 
 def test_scan_time_offsets_stay_within_the_old_limit(recordings):

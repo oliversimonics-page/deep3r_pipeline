@@ -18,7 +18,7 @@ def _rigid_problem(m, name):
 
 
 def validate_recording(rec, max_scan_dt=0.10, require_sector=False, min_image_fps=None):
-    """min_image_fps: set to 25 for new recordings (the plan requires MJPG 30 fps); leave None for the legacy 7 fps recordings."""
+    """min_image_fps: the minimum accepted image rate (configs/pipeline.yaml contract.min_image_fps, 7.0 since 2026-11-18); None disables the check."""
     problems = []
     if not rec.frames:
         return ["recording has no frames"]
