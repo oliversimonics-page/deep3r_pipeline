@@ -20,3 +20,6 @@ Consequence: C2 must estimate the delta per recording (floor/wall-base fit); `ge
 
 ## 2026-11-21 — camera delta of the 30 fps recording: pitch −2.0°, roll −1.5°
 Only the 30 fps recording `d3p_30fps_20261118_1559` is used (user instruction). Floor-contact edge fit (110 frames, grid search): **pitch −2.0°, roll −1.5°** (TF pitch −8.41°). Score 4.97 at the optimum vs ≈0.8–2.1 elsewhere (0.9 mean); the legacy +6.57°/−3.06° scores 1.37. Visual check `reports/c02_overlays/delta_check_30fps.jpg`: floor-contact points sit on wall base / skirting / object feet. This replaces the "≈0°" visual estimate of the earlier entry (that was too coarse). Saved in `datasets/d3p_30fps_20261118_1559_camera.yaml`; `pipeline.yaml` geometry delta is left as the legacy default. *Decided by:* Claude (evidence), user to sign off the overlay. *Affects:* C2, C3, C8–C11.
+
+## 2026-11-21 — user review of the 30 fps camera delta; next recordings should look higher
+User: the real floor is slightly lower in the image than the projected floor-contact points (small residual of the −2.0°/−1.5° fit; not corrected, within the stated uncertainty ±0.25°/±0.5° plus the uncalibrated K). User instruction: for future recordings the camera should look higher than in `d3p_30fps_20261118_1559` (TF pitch −8.41°). *Decided by:* user. *Affects:* P2 capture setup (neck position), C2.

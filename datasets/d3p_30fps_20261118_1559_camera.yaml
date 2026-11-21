@@ -9,3 +9,4 @@ estimated_by: scripts/c02_estimate_delta.py (floor-contact points vs vertical ed
 evidence: reports/2026-11-21_c02_camera_delta_d3p_30fps_20261118_1559_*.json ; reports/c02_overlays/delta_check_30fps.jpg
 uncertainty: pitch +-0.25 deg (grid step; bootstrap sd 0), roll +-0.5 deg; K/distortion not yet calibrated (P3)
 intrinsics_assumed: {hfov_deg: 47.7, vfov_deg: 27.9, width: 1280, height: 720}
+user_review_2026-11-21: "the floor is a bit lower in the image than the projected floor-contact points" (small residual, a few px to ~1 deg); for FUTURE recordings the camera should look higher than in this one.
