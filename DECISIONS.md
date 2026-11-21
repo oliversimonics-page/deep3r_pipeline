@@ -13,3 +13,7 @@ A 30 fps recording exists on the robot (`d3p_30fps_20261118_1559`, 230.9 s, 6926
 
 ## 2026-11-18 — recordings used as test data
 Five 2026-11-04 recordings (frames extracted by the old script, `~/deep3r_replay/frames`) and `room_1512` (rosbag2 with the SLAM `map->odom` from a second bag, `~/deep3r_replay/room_1512`). *Decided by:* user (six recordings are enough).
+
+## 2026-11-21 — camera_delta is per recording, not a constant
+Pitch sweep on the 30 fps recording (`reports/c02_overlays/pitch_sweep.jpg`, TF pitch −8.41°, 4 frames): with delta pitch 0° the projected LiDAR stripe sits just above the wall/floor boundary (expected for a scan plane 0.132 m above the floor); with +3° and the configured +6.57° it falls on the carpet (≈160 px too low at +6.57°). The +6.57°/−3.06° were measured on 2026-11-04 at other neck positions and do not transfer. Visual estimate only (±1°).
+Consequence: C2 must estimate the delta per recording (floor/wall-base fit); `geometry.camera_delta_*` in `pipeline.yaml` stays as the legacy default and must not be used for new recordings without checking. The edge-correlation measure was inconclusive on all recordings (beam spacing ≈46 px) and is no longer a gate criterion; the gate is visual review plus the per-recording delta estimate. K/distortion still need P3 calibration. *Decided by:* Claude (evidence-based), pending user sign-off on the overlay sheet. *Affects:* C2, C3, C8–C11.
