@@ -1,0 +1,11 @@
+# Camera tilt offset of the 30 fps recording d3p_30fps_20261118_1559 (valid ONLY for this recording / neck setting).
+# true R_base_optical = R_tf_base_optical * D, D = yaw * rot_x(pitch) * rot_z(roll)  (see configs/pipeline.yaml / c02_geometry.extrinsics)
+recording: d3p_30fps_20261118_1559
+tf_camera_pitch_deg: -8.41
+camera_delta_pitch_deg: -2.0
+camera_delta_roll_deg: -1.5
+camera_delta_yaw_deg: 0.0
+estimated_by: scripts/c02_estimate_delta.py (floor-contact points vs vertical edges, 110 frames at 2 s steps, grid 0.25 deg / 0.5 deg)
+evidence: reports/2026-11-21_c02_camera_delta_d3p_30fps_20261118_1559_*.json ; reports/c02_overlays/delta_check_30fps.jpg
+uncertainty: pitch +-0.25 deg (grid step; bootstrap sd 0), roll +-0.5 deg; K/distortion not yet calibrated (P3)
+intrinsics_assumed: {hfov_deg: 47.7, vfov_deg: 27.9, width: 1280, height: 720}
