@@ -85,3 +85,13 @@ def test_sector_pairing_differs_from_header_pairing_when_it_matters(tmp_path):
 def test_wrong_pairing_name_is_rejected(bag):
     with pytest.raises(ValueError):
         extract_recording(bag, IMG, SCN, pairing="nearest")
+
+
+def test_identity_map_option_uses_odom_poses_when_no_slam_ran(tmp_path):
+    bag = write_synthetic_bag(tmp_path / "b", with_map_odom=False)
+    rec = extract_recording(bag, IMG, SCN, identity_map=True)
+    static = se3.make(np.eye(3), [0, 0, 0.01])
+    assert len(rec.frames) == 300 and rec.meta["map_frame"] == "odom (identity)"
+    assert max(np.abs(f.T_map_base - pose_at(f.t - T0) @ static).max() for f in rec.frames) < 1e-6
+    with pytest.raises(ExtractionError, match="map->odom"):
+        extract_recording(bag, IMG, SCN)                       # still an error unless asked for

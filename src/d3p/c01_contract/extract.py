@@ -82,21 +82,35 @@ def _scan_from_msg(msg):
 
 
 def read_bag(bag, topics, typestore=None):
-    from rosbags.highlevel import AnyReader
+    """Read the given topics of a rosbag2 (sqlite3). Reads the .db3 directly, so a missing or truncated metadata.yaml does not matter.
+    Returns ({topic: [(receive_time_ns, message), ...]}, [topics that are not in the bag])."""
+    import sqlite3
     from rosbags.typesys import Stores, get_typestore
     ts = typestore or get_typestore(Stores.ROS2_HUMBLE)
+    bag = Path(bag)
+    files = [bag] if bag.suffix == ".db3" else sorted(bag.glob("*.db3"))
+    if not files:
+        raise ExtractionError(f"no .db3 file in {bag}")
     out = {t: [] for t in topics}
-    with AnyReader([Path(bag)], default_typestore=ts) as reader:
-        conns = [c for c in reader.connections if c.topic in topics]
-        missing = sorted(set(topics) - {c.topic for c in conns})
-        for conn, _ts, raw in reader.messages(connections=conns):
-            out[conn.topic].append((conn.topic, reader.deserialize(raw, conn.msgtype)))
-    return out, missing
+    present = set()
+    for f in files:
+        con = sqlite3.connect(f"file:{f.as_posix()}?mode=ro", uri=True)
+        known = {n: (i, t) for i, n, t in con.execute("select id, name, type from topics")}
+        for name in topics:
+            if name not in known:
+                continue
+            present.add(name)
+            tid, mtype = known[name]
+            for t_ns, data in con.execute("select timestamp, data from messages where topic_id = ? order by timestamp", (tid,)):
+                out[name].append((t_ns, ts.deserialize_cdr(bytes(data), mtype)))
+        con.close()
+    return out, sorted(set(topics) - present)
 
 
 def extract_recording(bag, image_topic, scan_topic, names=None, tf_bag=None, camera_info_topic=None,
                       skip_start=0.0, skip_end=0.0, pairing="sector", max_scan_dt=0.10, max_odom_dt=0.10,
-                      camera_hfov_deg=47.7):
+                      camera_hfov_deg=47.7, identity_map=False):
+    """identity_map: when the bag has no map->odom (no SLAM was running), treat the odom frame as the map frame (poses are then odom-frame poses)."""
     if pairing not in ("sector", "header"):
         raise ValueError("pairing must be 'sector' or 'header'")
     n = names or FrameNames()
@@ -129,9 +143,10 @@ def extract_recording(bag, image_topic, scan_topic, names=None, tf_bag=None, cam
     k_odom_fp = (n.ns + n.odom, n.ns + n.base_footprint)
     k_fp_base = (n.ns + n.base_footprint, n.ns + n.base_link)
     k_base_head = (n.ns + n.base_link, n.ns + n.head_link)
-    for need, what in ((k_map_odom, "map->odom (supply it with tf_bag from a SLAM run)"), (k_odom_fp, "odom->base_footprint"),
+    use_identity = identity_map and k_map_odom not in tracks
+    for need, what in ((k_map_odom, "map->odom (supply it with tf_bag from a SLAM run, or pass identity_map=True)"), (k_odom_fp, "odom->base_footprint"),
                        (k_base_head, "base_link->head_link")):
-        if need not in tracks:
+        if need not in tracks and not (use_identity and need == k_map_odom):
             raise ExtractionError(f"missing transform {need[0]} -> {need[1]}: {what}")
     if k_fp_base not in static:
         raise ExtractionError(f"missing static transform {k_fp_base[0]} -> {k_fp_base[1]}")
@@ -156,7 +171,7 @@ def extract_recording(bag, image_topic, scan_topic, names=None, tf_bag=None, cam
         if of is None:
             dropped["odom"] += 1
             continue
-        mo = tracks[k_map_odom].at(t, 2.0, 1.0)
+        mo = np.eye(4) if use_identity else tracks[k_map_odom].at(t, 2.0, 1.0)
         if mo is None:
             dropped["map"] += 1
             continue
@@ -192,7 +207,7 @@ def extract_recording(bag, image_topic, scan_topic, names=None, tf_bag=None, cam
                             dist=np.asarray(ci.d, float))
     dts = np.diff([f.t for f in frames]) if len(frames) > 1 else np.array([np.nan])
     meta = {"source": str(bag), "format": "rosbag2", "pairing": pairing, "skip_start": skip_start, "skip_end": skip_end,
-            "images_in_bag": n_all, "images_after_trim": len(images), "frames_kept": len(frames), "dropped": dropped,
+            "map_frame": "odom (identity)" if use_identity else "map (from map->odom)", "images_in_bag": n_all, "images_after_trim": len(images), "frames_kept": len(frames), "dropped": dropped,
             "image_fps_median": float(1.0 / np.median(dts)) if len(frames) > 1 else float("nan"),
             "scans_in_bag": len(scans)}
     return Recording(frames=frames, camera=camera, meta=meta)
