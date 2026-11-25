@@ -80,8 +80,8 @@ allitems = [x for v in series.values() for x in v]
 res["all_series_pooled"] = summary("all", allitems)
 print("pooled", res["all_series_pooled"])
 if len(series) >= 2:
-    ks = [r for r in res.values() if isinstance(r, dict) and "fx" in r and r is not res["all_series_pooled"]]
-    res["between_series_difference"] = {k: round(abs(ks[0][k] - ks[1][k]), 2) for k in ("fx", "fy", "cx", "cy", "hfov_deg", "vfov_deg")}
+    ks = [r for k, r in res.items() if isinstance(r, dict) and "fx" in r and k != "all_series_pooled"]
+    res["between_series_range"] = {k: round(max(x[k] for x in ks) - min(x[k] for x in ks), 2) for k in ("fx", "fy", "cx", "cy", "hfov_deg", "vfov_deg")}
 rng = np.random.default_rng(0)
 boot = []
 for _ in range(100):
@@ -95,5 +95,5 @@ b = np.array(boot)
 res["bootstrap_sd_pooled"] = dict(zip(("fx", "fy", "cx", "cy", "hfov_deg", "vfov_deg"), [round(float(x), 2) for x in b.std(axis=0)]))
 res["assumed_before"] = {"hfov_deg": cfg["geometry"]["hfov_deg"], "vfov_deg": cfg["geometry"]["vfov_deg"]}
 res["method"] = "cv2.calibrateCamera, findChessboardCornersSB, 7x10 inner corners, 15 mm squares; pinhole + 5 distortion coefficients (or k1,k2 only with --simple)"
-print(json.dumps(res["bootstrap_sd_pooled"]), res.get("between_series_difference"))
+print(json.dumps(res["bootstrap_sd_pooled"]), res.get("between_series_range"))
 print(write_report("c02_calibration_simple" if "--simple" in sys.argv else "c02_calibration", res, cfg, ROOT, ROOT / "reports")[0].name)

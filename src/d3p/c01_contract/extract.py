@@ -109,7 +109,7 @@ def read_bag(bag, topics, typestore=None):
 
 def extract_recording(bag, image_topic, scan_topic, names=None, tf_bag=None, camera_info_topic=None,
                       skip_start=0.0, skip_end=0.0, pairing="sector", max_scan_dt=0.10, max_odom_dt=0.10,
-                      camera_hfov_deg=47.7, identity_map=False):
+                      camera_hfov_deg=50.2, identity_map=False):
     """identity_map: when the bag has no map->odom (no SLAM was running), treat the odom frame as the map frame (poses are then odom-frame poses)."""
     if pairing not in ("sector", "header"):
         raise ValueError("pairing must be 'sector' or 'header'")

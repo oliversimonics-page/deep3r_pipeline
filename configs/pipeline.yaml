@@ -15,8 +15,8 @@ windowing:            # C4
   min_spread_m: 0.10  # camera-centre spread needed for the pose-based scale (MIN_SPREAD in the old scripts)
 
 geometry:             # C2
-  hfov_deg: 47.7      # measured on the C270
-  vfov_deg: 27.9
+  hfov_deg: 50.2      # checkerboard calibration 2026-11-25 (2 good series, DECISIONS.md); was 47.7 assumed
+  vfov_deg: 29.6
   image_width: 1280
   image_height: 720
   lidar_height_m: 0.132     # scan plane above the floor (URDF base_scan 0.122 + base_link 0.01)
