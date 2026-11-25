@@ -41,7 +41,7 @@ for name in sorted(p.name for p in wdir.iterdir() if p.is_dir()):
         robot = np.array([f.T_map_base @ t for f, t in zip(fr, T_bo)])
         z = np.load(c05 / name / f"window_{w['window']:03d}.npz")
         world, fid, lower = unproject_window(z["depth"], z["conf"], z["K"], z["c2w"])
-        s_floor, n_floor = floor_scale(lower, [t[2, 3] - FLOOR_Z for t in T_bo], [t[:3, :3].T @ np.array([0, 0, 1.0]) for t in T_bo])
+        s_floor, n_floor = floor_scale(lower, [g["camera_height_m"]] * len(T_bo), [t[:3, :3].T @ np.array([0, 0, 1.0]) for t in T_bo])
         var = sim3_variants(z["c2w"], robot, s_floor, cfg["scale_pose"]["min_spread_m"])
         winrows.append({"recording": name, "window": w["window"], "s_floor": None if s_floor is None else round(s_floor, 3), "floor_frames": n_floor,
                         "s_pose": None if var["3_pose_scale"] is None else round(var["3_pose_scale"][0], 3)})
