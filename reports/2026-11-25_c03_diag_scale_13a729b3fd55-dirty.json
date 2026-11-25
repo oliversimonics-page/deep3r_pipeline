@@ -1,0 +1,497 @@
+{
+  "component": "c03_diag_scale",
+  "time_utc": "2026-11-25T13:58:51Z",
+  "git": {
+    "commit": "13a729b3fd55",
+    "dirty": true
+  },
+  "config_hash": "c903cd4130f01ebc",
+  "env": {
+    "python": "3.12.4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.5",
+    "yaml": "6.0.3",
+    "pytest": "9.2.0",
+    "rosbags": "?"
+  },
+  "results": {
+    "range_bins_m": [
+      0.25,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      4.5,
+      100.0
+    ],
+    "ratio_by_range": {
+      "2_floor_scale": [
+        {
+          "range": "0.25-1.0",
+          "n": 1027,
+          "median_ratio": 0.963
+        },
+        {
+          "range": "1.0-1.5",
+          "n": 2376,
+          "median_ratio": 0.944
+        },
+        {
+          "range": "1.5-2.0",
+          "n": 1287,
+          "median_ratio": 0.945
+        },
+        {
+          "range": "2.0-3.0",
+          "n": 2716,
+          "median_ratio": 0.918
+        },
+        {
+          "range": "3.0-4.5",
+          "n": 1209,
+          "median_ratio": 0.71
+        },
+        {
+          "range": "4.5-100.0",
+          "n": 606,
+          "median_ratio": 0.522
+        }
+      ],
+      "3_pose_scale": [
+        {
+          "range": "0.25-1.0",
+          "n": 1044,
+          "median_ratio": 1.168
+        },
+        {
+          "range": "1.0-1.5",
+          "n": 2376,
+          "median_ratio": 1.105
+        },
+        {
+          "range": "1.5-2.0",
+          "n": 1291,
+          "median_ratio": 1.083
+        },
+        {
+          "range": "2.0-3.0",
+          "n": 2705,
+          "median_ratio": 1.041
+        },
+        {
+          "range": "3.0-4.5",
+          "n": 1212,
+          "median_ratio": 0.795
+        },
+        {
+          "range": "4.5-100.0",
+          "n": 584,
+          "median_ratio": 0.56
+        }
+      ]
+    },
+    "windows": [
+      {
+        "recording": "d3p_20261125_1118",
+        "window": 0,
+        "s_floor": 1.765,
+        "s_pose": 1.917,
+        "s_implied_by_lidar_from_floor_placement": 1.824,
+        "s_implied_by_lidar_from_pose_placement": 1.83,
+        "pose_over_floor": 1.086,
+        "robot_path_m": 0.85,
+        "turn_deg": 86,
+        "mean_lidar_range_m": 2.71
+      },
+      {
+        "recording": "d3p_20261125_1118",
+        "window": 1,
+        "s_floor": 2.522,
+        "s_pose": 3.019,
+        "s_implied_by_lidar_from_floor_placement": 2.803,
+        "s_implied_by_lidar_from_pose_placement": 2.809,
+        "pose_over_floor": 1.197,
+        "robot_path_m": 1.21,
+        "turn_deg": 77,
+        "mean_lidar_range_m": 2.0
+      },
+      {
+        "recording": "d3p_20261125_1118",
+        "window": 2,
+        "s_floor": 1.488,
+        "s_pose": 2.146,
+        "s_implied_by_lidar_from_floor_placement": 1.71,
+        "s_implied_by_lidar_from_pose_placement": 1.798,
+        "pose_over_floor": 1.442,
+        "robot_path_m": 1.41,
+        "turn_deg": 59,
+        "mean_lidar_range_m": 1.45
+      },
+      {
+        "recording": "d3p_20261125_1118",
+        "window": 3,
+        "s_floor": 2.463,
+        "s_pose": 3.106,
+        "s_implied_by_lidar_from_floor_placement": 2.47,
+        "s_implied_by_lidar_from_pose_placement": 2.531,
+        "pose_over_floor": 1.261,
+        "robot_path_m": 1.28,
+        "turn_deg": 69,
+        "mean_lidar_range_m": 1.22
+      },
+      {
+        "recording": "d3p_20261125_1118",
+        "window": 4,
+        "s_floor": 1.489,
+        "s_pose": 1.845,
+        "s_implied_by_lidar_from_floor_placement": 1.562,
+        "s_implied_by_lidar_from_pose_placement": 1.607,
+        "pose_over_floor": 1.239,
+        "robot_path_m": 0.97,
+        "turn_deg": 88,
+        "mean_lidar_range_m": 1.18
+      },
+      {
+        "recording": "d3p_20261125_1118",
+        "window": 5,
+        "s_floor": 0.87,
+        "s_pose": 1.283,
+        "s_implied_by_lidar_from_floor_placement": 1.085,
+        "s_implied_by_lidar_from_pose_placement": 1.123,
+        "pose_over_floor": 1.474,
+        "robot_path_m": 1.34,
+        "turn_deg": 56,
+        "mean_lidar_range_m": 1.23
+      },
+      {
+        "recording": "d3p_20261125_1118",
+        "window": 6,
+        "s_floor": 2.081,
+        "s_pose": 2.399,
+        "s_implied_by_lidar_from_floor_placement": 2.166,
+        "s_implied_by_lidar_from_pose_placement": 2.198,
+        "pose_over_floor": 1.153,
+        "robot_path_m": 1.42,
+        "turn_deg": 72,
+        "mean_lidar_range_m": 1.79
+      },
+      {
+        "recording": "d3p_20261125_1118",
+        "window": 7,
+        "s_floor": 2.25,
+        "s_pose": 2.63,
+        "s_implied_by_lidar_from_floor_placement": 2.291,
+        "s_implied_by_lidar_from_pose_placement": 2.333,
+        "pose_over_floor": 1.169,
+        "robot_path_m": 1.18,
+        "turn_deg": 85,
+        "mean_lidar_range_m": 1.87
+      },
+      {
+        "recording": "d3p_20261125_1122",
+        "window": 0,
+        "s_floor": 2.797,
+        "s_pose": 3.386,
+        "s_implied_by_lidar_from_floor_placement": 2.942,
+        "s_implied_by_lidar_from_pose_placement": 2.975,
+        "pose_over_floor": 1.21,
+        "robot_path_m": 1.65,
+        "turn_deg": 19,
+        "mean_lidar_range_m": 3.17
+      },
+      {
+        "recording": "d3p_20261125_1122",
+        "window": 1,
+        "s_floor": 1.886,
+        "s_pose": 2.454,
+        "s_implied_by_lidar_from_floor_placement": 2.121,
+        "s_implied_by_lidar_from_pose_placement": 2.142,
+        "pose_over_floor": 1.301,
+        "robot_path_m": 1.67,
+        "turn_deg": 32,
+        "mean_lidar_range_m": 2.64
+      },
+      {
+        "recording": "d3p_20261125_1122",
+        "window": 2,
+        "s_floor": 1.8,
+        "s_pose": 2.146,
+        "s_implied_by_lidar_from_floor_placement": 2.057,
+        "s_implied_by_lidar_from_pose_placement": 2.016,
+        "pose_over_floor": 1.193,
+        "robot_path_m": 1.7,
+        "turn_deg": 40,
+        "mean_lidar_range_m": 2.23
+      },
+      {
+        "recording": "d3p_20261125_1122",
+        "window": 3,
+        "s_floor": 1.449,
+        "s_pose": 1.59,
+        "s_implied_by_lidar_from_floor_placement": 1.442,
+        "s_implied_by_lidar_from_pose_placement": 1.448,
+        "pose_over_floor": 1.098,
+        "robot_path_m": 1.68,
+        "turn_deg": 17,
+        "mean_lidar_range_m": 1.62
+      },
+      {
+        "recording": "d3p_20261125_1122",
+        "window": 4,
+        "s_floor": 2.15,
+        "s_pose": 2.09,
+        "s_implied_by_lidar_from_floor_placement": 2.153,
+        "s_implied_by_lidar_from_pose_placement": 2.151,
+        "pose_over_floor": 0.972,
+        "robot_path_m": 1.61,
+        "turn_deg": 33,
+        "mean_lidar_range_m": 2.55
+      },
+      {
+        "recording": "d3p_20261125_1122",
+        "window": 5,
+        "s_floor": 3.801,
+        "s_pose": 3.897,
+        "s_implied_by_lidar_from_floor_placement": 4.211,
+        "s_implied_by_lidar_from_pose_placement": 4.189,
+        "pose_over_floor": 1.025,
+        "robot_path_m": 1.05,
+        "turn_deg": 68,
+        "mean_lidar_range_m": 3.74
+      },
+      {
+        "recording": "d3p_20261125_1122",
+        "window": 6,
+        "s_floor": 2.39,
+        "s_pose": 2.568,
+        "s_implied_by_lidar_from_floor_placement": 2.445,
+        "s_implied_by_lidar_from_pose_placement": 2.458,
+        "pose_over_floor": 1.074,
+        "robot_path_m": 1.14,
+        "turn_deg": 70,
+        "mean_lidar_range_m": 2.56
+      },
+      {
+        "recording": "d3p_20261125_1122",
+        "window": 7,
+        "s_floor": 1.702,
+        "s_pose": 1.879,
+        "s_implied_by_lidar_from_floor_placement": 1.86,
+        "s_implied_by_lidar_from_pose_placement": 1.871,
+        "pose_over_floor": 1.104,
+        "robot_path_m": 1.43,
+        "turn_deg": 57,
+        "mean_lidar_range_m": 2.24
+      },
+      {
+        "recording": "d3p_20261125_1122",
+        "window": 8,
+        "s_floor": 2.041,
+        "s_pose": 2.302,
+        "s_implied_by_lidar_from_floor_placement": 2.165,
+        "s_implied_by_lidar_from_pose_placement": 2.152,
+        "pose_over_floor": 1.128,
+        "robot_path_m": 1.39,
+        "turn_deg": 85,
+        "mean_lidar_range_m": 2.27
+      },
+      {
+        "recording": "d3p_20261125_1122",
+        "window": 9,
+        "s_floor": 3.279,
+        "s_pose": 3.799,
+        "s_implied_by_lidar_from_floor_placement": 3.664,
+        "s_implied_by_lidar_from_pose_placement": 3.619,
+        "pose_over_floor": 1.158,
+        "robot_path_m": 1.65,
+        "turn_deg": 49,
+        "mean_lidar_range_m": 2.52
+      },
+      {
+        "recording": "d3p_20261125_1122",
+        "window": 10,
+        "s_floor": 2.194,
+        "s_pose": 2.453,
+        "s_implied_by_lidar_from_floor_placement": 2.472,
+        "s_implied_by_lidar_from_pose_placement": 2.512,
+        "pose_over_floor": 1.118,
+        "robot_path_m": 1.69,
+        "turn_deg": 41,
+        "mean_lidar_range_m": 2.96
+      },
+      {
+        "recording": "d3p_20261125_1122",
+        "window": 11,
+        "s_floor": 1.895,
+        "s_pose": 2.25,
+        "s_implied_by_lidar_from_floor_placement": 2.021,
+        "s_implied_by_lidar_from_pose_placement": 2.027,
+        "pose_over_floor": 1.187,
+        "robot_path_m": 1.7,
+        "turn_deg": 44,
+        "mean_lidar_range_m": 2.53
+      },
+      {
+        "recording": "d3p_20261125_1124",
+        "window": 0,
+        "s_floor": 2.316,
+        "s_pose": 2.666,
+        "s_implied_by_lidar_from_floor_placement": 3.399,
+        "s_implied_by_lidar_from_pose_placement": 3.694,
+        "pose_over_floor": 1.151,
+        "robot_path_m": 1.58,
+        "turn_deg": 35,
+        "mean_lidar_range_m": 3.48
+      },
+      {
+        "recording": "d3p_20261125_1124",
+        "window": 1,
+        "s_floor": 2.444,
+        "s_pose": 2.643,
+        "s_implied_by_lidar_from_floor_placement": 2.576,
+        "s_implied_by_lidar_from_pose_placement": 2.564,
+        "pose_over_floor": 1.081,
+        "robot_path_m": 1.66,
+        "turn_deg": 11,
+        "mean_lidar_range_m": 4.48
+      },
+      {
+        "recording": "d3p_20261125_1124",
+        "window": 2,
+        "s_floor": 2.905,
+        "s_pose": 3.324,
+        "s_implied_by_lidar_from_floor_placement": 3.289,
+        "s_implied_by_lidar_from_pose_placement": 3.247,
+        "pose_over_floor": 1.144,
+        "robot_path_m": 1.68,
+        "turn_deg": 46,
+        "mean_lidar_range_m": 3.84
+      },
+      {
+        "recording": "d3p_20261125_1124",
+        "window": 3,
+        "s_floor": 1.821,
+        "s_pose": 2.334,
+        "s_implied_by_lidar_from_floor_placement": 2.162,
+        "s_implied_by_lidar_from_pose_placement": 2.191,
+        "pose_over_floor": 1.282,
+        "robot_path_m": 1.51,
+        "turn_deg": 56,
+        "mean_lidar_range_m": 2.09
+      },
+      {
+        "recording": "d3p_20261125_1124",
+        "window": 4,
+        "s_floor": 1.96,
+        "s_pose": 2.363,
+        "s_implied_by_lidar_from_floor_placement": 2.197,
+        "s_implied_by_lidar_from_pose_placement": 2.212,
+        "pose_over_floor": 1.205,
+        "robot_path_m": 1.51,
+        "turn_deg": 63,
+        "mean_lidar_range_m": 1.78
+      },
+      {
+        "recording": "d3p_20261125_1124",
+        "window": 5,
+        "s_floor": 1.548,
+        "s_pose": 1.698,
+        "s_implied_by_lidar_from_floor_placement": 1.659,
+        "s_implied_by_lidar_from_pose_placement": 1.668,
+        "pose_over_floor": 1.097,
+        "robot_path_m": 1.66,
+        "turn_deg": 25,
+        "mean_lidar_range_m": 1.79
+      },
+      {
+        "recording": "d3p_20261125_1124",
+        "window": 6,
+        "s_floor": 1.653,
+        "s_pose": 2.255,
+        "s_implied_by_lidar_from_floor_placement": 1.768,
+        "s_implied_by_lidar_from_pose_placement": 1.804,
+        "pose_over_floor": 1.364,
+        "robot_path_m": 1.56,
+        "turn_deg": 35,
+        "mean_lidar_range_m": 1.21
+      },
+      {
+        "recording": "d3p_20261125_1124",
+        "window": 7,
+        "s_floor": 1.007,
+        "s_pose": 0.964,
+        "s_implied_by_lidar_from_floor_placement": 1.296,
+        "s_implied_by_lidar_from_pose_placement": 1.29,
+        "pose_over_floor": 0.957,
+        "robot_path_m": 0.54,
+        "turn_deg": 97,
+        "mean_lidar_range_m": 1.51
+      },
+      {
+        "recording": "d3p_20261125_1124",
+        "window": 8,
+        "s_floor": 1.534,
+        "s_pose": 1.652,
+        "s_implied_by_lidar_from_floor_placement": 1.508,
+        "s_implied_by_lidar_from_pose_placement": 1.521,
+        "pose_over_floor": 1.077,
+        "robot_path_m": 1.15,
+        "turn_deg": 61,
+        "mean_lidar_range_m": 1.56
+      },
+      {
+        "recording": "d3p_20261125_1124",
+        "window": 9,
+        "s_floor": 1.916,
+        "s_pose": 2.216,
+        "s_implied_by_lidar_from_floor_placement": 2.116,
+        "s_implied_by_lidar_from_pose_placement": 2.184,
+        "pose_over_floor": 1.157,
+        "robot_path_m": 1.64,
+        "turn_deg": 21,
+        "mean_lidar_range_m": 3.19
+      },
+      {
+        "recording": "d3p_20261125_1124",
+        "window": 10,
+        "s_floor": 1.273,
+        "s_pose": 1.259,
+        "s_implied_by_lidar_from_floor_placement": 1.327,
+        "s_implied_by_lidar_from_pose_placement": 1.326,
+        "pose_over_floor": 0.989,
+        "robot_path_m": 1.37,
+        "turn_deg": 53,
+        "mean_lidar_range_m": 2.48
+      },
+      {
+        "recording": "d3p_20261125_1124",
+        "window": 11,
+        "s_floor": 1.399,
+        "s_pose": 1.546,
+        "s_implied_by_lidar_from_floor_placement": 1.425,
+        "s_implied_by_lidar_from_pose_placement": 1.448,
+        "pose_over_floor": 1.106,
+        "robot_path_m": 1.26,
+        "turn_deg": 82,
+        "mean_lidar_range_m": 2.77
+      }
+    ],
+    "summary": {
+      "windows": 32,
+      "pose_over_floor_median": 1.152,
+      "pose_over_floor_iqr": [
+        1.094,
+        1.206
+      ],
+      "implied_over_floor_median": 1.07,
+      "implied_over_pose_median": 0.938,
+      "implied_from_floor_vs_from_pose_median_ratio": 0.994,
+      "corr_pose_over_floor_with": {
+        "robot_path": 0.24,
+        "turn_deg": -0.08,
+        "mean_lidar_range": -0.4
+      },
+      "windows_where_implied_is_closer_to_pose": 14
+    }
+  }
+}
