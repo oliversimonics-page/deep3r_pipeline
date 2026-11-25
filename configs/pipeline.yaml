@@ -35,6 +35,18 @@ placement:            # C7 (proposed from the 2026-11-25 entry check, DECISIONS.
   max_point_range_m: 3.0    # drop points further than this from their camera: beyond 3 m the cloud is 6-45 % too near
   min_point_range_m: 0.25   # drop points on the robot body
 
+stripe:               # C8/C9 (proposed; to be fixed after the measurements, DECISIONS.md)
+  min_range_m: 0.25         # LiDAR returns below this are the robot body
+  max_range_m: 8.0          # LDS-02 e-manual: 8 m
+  edge_rel_grad: 0.10       # model depth edge: relative depth change per pixel above this
+  edge_dilate_px: 5         # the edge mask is grown by this many pixels
+  conf_quantile: 0.30       # drop the least-confident 30 % of the window pixels
+  margin_px: 8              # keep this far from the depth-map border
+  min_pairs_view: 15        # a view with fewer usable pairs is marked weak
+  min_pairs_window: 150     # a window needs at least this many usable pairs for a stripe scale
+  min_views_window: 8       # ... from at least this many views
+  mad_gate: 3.0             # ratios further than this many scaled MADs from the median are dropped
+
 evaluation:           # C3
   slab_half_m: 0.03       # +-3 cm slab around the LiDAR plane
   min_range_m: 0.25       # drops returns from the robot body

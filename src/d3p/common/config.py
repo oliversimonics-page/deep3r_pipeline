@@ -17,6 +17,8 @@ SCHEMA = {
         "camera_delta_pitch_deg": float, "camera_delta_roll_deg": float,
     },
     "scale_pose": {"min_spread_m": float, "max_sigma_rel": float},
+    "stripe": {"min_range_m": float, "max_range_m": float, "edge_rel_grad": float, "edge_dilate_px": int, "conf_quantile": float, "margin_px": int,
+               "min_pairs_view": int, "min_pairs_window": int, "min_views_window": int, "mad_gate": float},
     "placement": {"conf_quantile": float, "max_point_range_m": float, "min_point_range_m": float},
     "evaluation": {"slab_half_m": float, "min_range_m": float, "tolerance": float, "floor_tol_m": float, "bootstrap_n": int},
 }
