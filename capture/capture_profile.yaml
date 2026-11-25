@@ -1,0 +1,42 @@
+# Standard capture profile for d3p recordings, set 2026-11-25 (user authorised neck / camera / rotation-speed settings).
+# Start:  bash ~/d3p_capture/d3p_record_start.sh      Stop:  bash ~/d3p_capture/d3p_record_stop.sh   (on the robot, ssh robot-lan)
+profile_version: 1
+date: 2026-11-25
+robot: {host: 192.168.0.240, ssh: robot-lan, user: ubuntu, ros_domain_id: 19, rmw: rmw_cyclonedds_cpp}
+
+camera:
+  device: /dev/video0 (Logitech C270)
+  format: MJPG 1280x720 @ 30 fps          # measured 29.9 fps; header.stamp = driver capture time
+  exposure_auto: 1                         # manual
+  exposure_absolute_100us: 150             # 15 ms (motion-blur trade-off)
+  exposure_auto_priority: 0
+  gain: 0
+  brightness: 128
+  node: ~/d3p_capture/camera_capture_node.py   # publishes /mecanumbot/camera/image/compressed, frame mecanumbot/camera_rgb_optical_frame
+
+neck:
+  command_n_pos: 5.00                      # = 500 ticks on the board; TF camera pitch -1.45 deg (27.5 deg + (500-600)*0.29 deg)
+  approach: from below                     # d3p_record_start.sh commands 3.00 first, then 5.00
+  why_from_below: >
+    Backlash: the same command 5.00 gives an identical image when approached from below (3 runs, shift 0.00-0.07 px) but the view is
+    0.61-0.66 deg (15-17 px) different when approached from above (7.0 / 8.6 -> 5.00).
+  chosen_because: >
+    Higher than the 2026-11-18 session (4.76, TF -8.4 deg), as requested: the scan stripe sits mid-image (about 55% down) for walls at 2-3 m,
+    visible down to 0.35 m range, the floor is still visible beyond about 0.8 m. Deciding image: reports/c02_overlays/neck_test_n500.jpg (frame #150).
+  tested_values: [4.76, 4.90, 5.00, 5.10]  # 5.10 shows almost no floor; 4.76 is the old, lower view
+  fitted_camera_delta_deg:                  # PROVISIONAL, 19 static frames of a short test clip each; per-recording re-estimate required
+    n_4.76: {pitch: -0.5, roll: -2.0}
+    n_4.90: {pitch: 0.25, roll: -3.0}
+    n_5.00: {pitch: -0.75, roll: -1.5}
+  gripper_command: {gl_pos: 5.12, gr_pos: 5.12}   # the pad profile default
+
+joystick_profiles:                          # ~/mecanumbot_ws/src/mecanumbot/mecanumbot_description/config/joystick/{generic,ps4,xbox360}.yaml
+  max_ang_vel_rad_s: 0.35                   # was 1.092 (about 63 deg/s) -> 20 deg/s, to limit motion blur and rolling-shutter skew
+  max_lin_vel_m_s: 0.234                    # unchanged
+  neck: {min: 4.9, max: 5.0, default: 5.0, neck_up_down_bindings: removed, neck_preset_value: 5.0}
+  backup_of_originals: ~/d3p_capture/backup_20261125/
+  applied: reloaded live via /mecanumbot/mecanumbot_joy_node/reload_profile (success); also persists after reboot
+
+recorded_topics: [/tf_static, /tf, /mecanumbot/scan, /mecanumbot/opencr_state, /mecanumbot/odom, /mecanumbot/joint_states, /mecanumbot/imu,
+                  /mecanumbot/camera/image/compressed, /mecanumbot/joy, /map, /cmd_vel, /cmd_accessory_pos]
+driving_rules: [the user drives, turn slowly (capped at 20 deg/s), keep the scene textured and lit, avoid long blank walls, include turns and a loop]

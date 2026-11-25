@@ -32,7 +32,7 @@ echo; ros2 topic list -t 2>/dev/null | grep -E "mecanumbot|/tf|/map|/cmd|scan|od
 
 sec "ros parameters (key nodes)"
 for n in /mecanumbot/ld08_driver_node /mecanumbot/mecanumbot_joy_node /mecanumbot/mecanumbot_sensorproc_node /mecanumbot/mecanumbot_io_node; do
-  echo "--- $n"; ros2 param dump $n 2>/dev/null | head -80
+  echo "--- $n"; timeout 12 ros2 param dump $n 2>/dev/null | head -80
 done
 
 sec "state: opencr_state (neck/gripper/wheel positions), batteries"
@@ -73,6 +73,19 @@ done
 sec "calibration files on the robot"
 ls -la ~/calibrate 2>/dev/null | head -20
 find ~ -maxdepth 4 \( -iname "*camera_info*" -o -iname "*intrinsic*" -o -iname "*calib*.yaml" \) -not -path "*/node_modules/*" 2>/dev/null | head -10
+
+sec "joystick profile: speed limits and neck (the values the pad uses)"
+JD=~/mecanumbot_ws/src/mecanumbot/mecanumbot_description/config/joystick
+grep -n -E "max_lin_vel|max_ang_vel|^      (min|max|default):|neck_preset|neck_(up|down)" $JD/xbox360.yaml | head -12
+
+sec "camera V4L2 controls (read from the device)"
+python3 - <<'PY' 2>&1 | head -8
+import os, sys
+sys.path.insert(0, os.path.expanduser("~/d3p_capture"))
+import v4l2util as v
+for n in ("BRIGHTNESS", "EXPOSURE_AUTO", "EXPOSURE_ABSOLUTE", "EXPOSURE_AUTO_PRIORITY", "GAIN"):
+    print(n, v.get_ctrl("/dev/video0", getattr(v, n)))
+PY
 
 sec "processes of interest"
 ps -eo pid,etime,pcpu,args | grep -E "ros2|mecanumbot|slam|nav2|joy|cam" | grep -v grep | cut -c1-170

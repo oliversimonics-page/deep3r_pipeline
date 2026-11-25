@@ -1,0 +1,319 @@
+
+===== time / host =====
+2026-11-25T10:03:40Z
+Wed Nov 25 11:03:40 AM CET 2026
+ 11:03:40 up 35 min,  1 user,  load average: 3.55, 3.74, 3.49
+ubuntu
+Linux ubuntu 5.15.185-tegra #1 SMP PREEMPT Thu Jan 15 19:24:38 PST 2026 aarch64 aarch64 aarch64 GNU/Linux
+# R36 (release), REVISION: 5.0, GCID: 43688277, BOARD: generic, EABI: aarch64, DATE: Fri Jan 16 03:50:45 UTC 2026
+NV Power Mode: 15W
+0
+               Local time: Wed 2026-11-25 11:03:40 CET
+           Universal time: Wed 2026-11-25 10:03:40 UTC
+                 RTC time: Wed 2026-11-25 10:03:41
+                Time zone: Europe/Budapest (CET, +0100)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+Reference ID    : C0A80069 (192.168.0.105)
+Stratum         : 4
+Ref time (UTC)  : Wed Nov 25 10:03:37 2026
+System time     : 0.000040647 seconds fast of NTP time
+Last offset     : +0.000030789 seconds
+RMS offset      : 0.000040204 seconds
+Frequency       : 33.368 ppm slow
+Residual freq   : +0.061 ppm
+
+===== disk =====
+/dev/nvme0n1p1  915G   45G  824G   6% /
+/home/ubuntu/bags/perception_1509.log
+/home/ubuntu/bags/perception_1515_640.log
+/home/ubuntu/bags/room_1505
+/home/ubuntu/bags/room_1512
+/home/ubuntu/bags/room_1512.log
+
+===== usb devices =====
+Bus 002 Device 003: ID 0bda:0411 Realtek Semiconductor Corp. Hub
+Bus 002 Device 002: ID 0bda:0489 Realtek Semiconductor Corp. 4-Port USB 3.0 Hub
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 001 Device 003: ID 13d3:3549 IMC Networks Bluetooth Radio
+Bus 001 Device 007: ID 0403:6001 Future Technology Devices International, Ltd FT232 Serial (UART) IC
+Bus 001 Device 009: ID 045e:0719 Microsoft Corp. Xbox 360 Wireless Adapter
+Bus 001 Device 008: ID 046d:0825 Logitech, Inc. Webcam C270
+Bus 001 Device 006: ID 0bda:5411 Realtek Semiconductor Corp. RTS5411 Hub
+Bus 001 Device 005: ID 0483:5740 STMicroelectronics Virtual COM Port
+Bus 001 Device 004: ID 10c4:ea60 Silicon Labs CP210x UART Bridge
+Bus 001 Device 002: ID 0bda:5489 Realtek Semiconductor Corp. 4-Port USB 2.0 Hub
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+
+===== software: git state of the robot repositories =====
+/home/ubuntu/mecanumbot_ws/src/ld08_driver/  c54a8f387ffa  branch=main  dirty_files=0
+/home/ubuntu/mecanumbot_ws/src/mecanumbot/  7b6068aad02e  branch=main  dirty_files=3
+/home/ubuntu/mecanumbot_ws/src/mecanumbot_behaviours/  461c994732a6  branch=main  dirty_files=1
+/home/ubuntu/mecanumbot_ws/src/mecanumbot_camera/  b54e2d39238f  branch=refactor/use-existing-image-raw  dirty_files=0
+/home/ubuntu/mecanumbot_ws/src/mecanumbot_gui/  3a0fed05055e  branch=main  dirty_files=0
+/home/ubuntu/mecanumbot_ws/src/mecanumbot_msgs/  b3e2d3fc76a6  branch=main  dirty_files=0
+/home/ubuntu/mecanumbot_ws/src/mecanumbot_remote/  0e696edd96f2  branch=main  dirty_files=0
+/home/ubuntu/mecanumbot_ws/src/mecanumbot_sensorprocess_smart/  5367a2518269  branch=main  dirty_files=2
+/home/ubuntu/mecanumbot_ws/src/mecanumbot_server/  e0e284ebda07  branch=main  dirty_files=0
+/home/ubuntu/mecanumbot_ws/src/m-explore-ros2/  326cf8a0b487  branch=main  dirty_files=0
+ros: humble  distro=humble
+python3-opencv:arm64 4.5.4+dfsg-9ubuntu4
+ros-humble-navigation2 1.1.20-1jammy.20260426.081639
+ros-humble-rmw-cyclonedds-cpp 1.3.4-1jammy.20260416.075108
+ros-humble-rosbag2 0.15.16-1jammy.20260426.092152
+ros-humble-slam-toolbox 2.6.10-1jammy.20260426.081052
+
+===== ros graph =====
+/amcl
+/audio_input_handler
+/behavior_server
+/bt_navigator
+/bt_navigator_navigate_through_poses_rclcpp_node
+/bt_navigator_navigate_to_pose_rclcpp_node
+/controller_server
+/d3p_camera_capture
+/global_costmap/global_costmap
+/launch_ros_1706
+/lifecycle_manager_localization
+/lifecycle_manager_navigation
+/local_costmap/local_costmap
+/map_server
+/mecanumbot/joy_node
+/mecanumbot/ld08_driver_node
+/mecanumbot/mecanumbot_battery_alert
+/mecanumbot/mecanumbot_io_node
+/mecanumbot/mecanumbot_joy_node
+/mecanumbot/mecanumbot_led_service
+/mecanumbot/mecanumbot_sensorproc_node
+/mecanumbot/mecanumbot_web_node
+/nav2_container
+/planner_server
+/robot_state_publisher
+/rosbag2_recorder
+/smoother_server
+/transform_listener_impl_aaab1c0783e0
+/transform_listener_impl_ffff780029f0
+/transform_listener_impl_ffff800026a0
+/transform_listener_impl_ffff840032e0
+/transform_listener_impl_ffff900027c0
+/velocity_smoother
+/waypoint_follower
+
+/audio_input [mecanumbot_msgs/msg/AudioData]
+/cmd_accessory_pos [mecanumbot_msgs/msg/AccessMotorCmd]
+/cmd_vel [geometry_msgs/msg/Twist]
+/cmd_vel_nav [geometry_msgs/msg/Twist]
+/cmd_vel_teleop [geometry_msgs/msg/Twist]
+/map [nav_msgs/msg/OccupancyGrid]
+/map_server/transition_event [lifecycle_msgs/msg/TransitionEvent]
+/mecanumbot/camera/image/compressed [sensor_msgs/msg/CompressedImage]
+/mecanumbot/cr_battery_state [sensor_msgs/msg/BatteryState]
+/mecanumbot/hardware_alerts [diagnostic_msgs/msg/DiagnosticArray]
+/mecanumbot/has_object [std_msgs/msg/Bool]
+/mecanumbot/imu [sensor_msgs/msg/Imu]
+/mecanumbot/joint_states [sensor_msgs/msg/JointState]
+/mecanumbot/joy [sensor_msgs/msg/Joy]
+/mecanumbot/joy/set_feedback [sensor_msgs/msg/JoyFeedback]
+/mecanumbot/mecanumbot_joy_node/active_profile [std_msgs/msg/String]
+/mecanumbot/mecanumbot_joy_node/estop [std_msgs/msg/Bool]
+/mecanumbot/odom [nav_msgs/msg/Odometry]
+/mecanumbot/opencr_state [mecanumbot_msgs/msg/OpenCRState]
+/mecanumbot/orin_battery_state [sensor_msgs/msg/BatteryState]
+/mecanumbot/scan [sensor_msgs/msg/LaserScan]
+/tf [tf2_msgs/msg/TFMessage]
+/tf_static [tf2_msgs/msg/TFMessage]
+
+===== ros parameters (key nodes) =====
+--- /mecanumbot/ld08_driver_node
+--- /mecanumbot/mecanumbot_joy_node
+/mecanumbot/mecanumbot_joy_node:
+  ros__parameters:
+    profile: auto
+    profile_dir: /home/ubuntu/mecanumbot_ws/install/mecanumbot_description/share/mecanumbot_description/config/joystick
+    use_sim_time: false
+
+--- /mecanumbot/mecanumbot_sensorproc_node
+/mecanumbot/mecanumbot_sensorproc_node:
+  ros__parameters:
+    has_object_max_distance: 6.0
+    has_object_window: 11
+    imu_params:
+      frame_id: imu_link
+    odom_params:
+      child_frame_id: base_footprint
+      frame_id: odom
+      from_imu: false
+    require_state_stamp: false
+    robot_params:
+      battery:
+        max_voltage: 12.6
+        min_voltage: 9.6
+      wheel:
+        radius: 0.0325
+        sep_x: 0.129
+        sep_y: 0.3
+        vel_tick: 0.229
+    use_sim_time: false
+    use_state_stamp_for_dt: false
+
+--- /mecanumbot/mecanumbot_io_node
+/mecanumbot/mecanumbot_io_node:
+  ros__parameters:
+    dev_params:
+      baudrate: 1000000
+      cmd_vel_timeout: 0.5
+      device_name: /dev/opencr
+      tx_hz: 50.0
+    packet_params:
+      crc_size: 1
+      magic: 55AA
+      payload_fmt: <27h15f
+      seq_size: 1
+    plausibility_params:
+      max_float_abs: 10000000.0
+      max_pos: 10000
+      max_wheel_speed: 10000
+      min_pos: -1000
+    robot_params:
+      accessory:
+        grabber_default: 512
+        neck_default: 850
+      wheel:
+        max_cmd_ticks: 300
+        radius: 0.0325
+        separation_x: 0.129
+        separation_y: 0.3
+        vel_tick: 0.229
+    use_sim_time: false
+
+
+===== state: opencr_state (neck/gripper/wheel positions), batteries =====
+header:
+  stamp:
+    sec: 1795601043
+    nanosec: 397344691
+  frame_id: ''
+cmd_vel_bl: 0
+cmd_vel_br: 0
+cmd_vel_fl: 0
+cmd_vel_fr: 0
+vel_bl: 0
+vel_br: 0
+vel_fl: 0
+vel_fr: 0
+pos_bl: 3930
+pos_br: 3855
+pos_fl: 717
+pos_fr: 875
+curr_bl: 0
+curr_br: 0
+curr_fl: -2
+curr_fr: 0
+acc_bl: 20
+acc_br: 20
+acc_fl: 20
+acc_fr: 20
+pos_n: 500
+pos_gl: 511
+pos_gr: 511
+err_bl: 0
+err_br: 0
+err_fl: 0
+err_fr: 0
+dms: 19.700000762939453
+battery_voltage: 12.109999656677246
+imu_angular_vel_x: 0.0
+imu_angular_vel_y: 0.022348200902342796
+imu_angular_vel_z: 0.053210001438856125
+imu_linear_acc_x: 0.2298433631658554
+imu_linear_acc_y: -0.15801730751991272
+imu_linear_acc_z: 10.270526885986328
+header:
+  stamp:
+    sec: 1795601050
+    nanosec: 881757015
+  frame_id: ''
+voltage: 12.109999656677246
+temperature: 0.0
+current: 0.0
+charge: 0.0
+capacity: 0.0
+design_capacity: 0.0
+percentage: 0.8366665244102478
+
+===== tf_static (full snapshot) =====
+    
+frame_id: mecanumbot/base_footprint   child_
+frame_id: mecanumbot/base_link       x: 0.0       y: 0.0       z: 0.01       x: 0.0       y: 0.0       z: 0.0       w: 1.0     
+frame_id: mecanumbot/head_link   child_
+frame_id: mecanumbot/camera_link       x: 0.022       y: 0.0545       z: 0.0       x: -0.7071080798594737       y: 0.0       z: 0.0       w: 0.7071054825112364     
+frame_id: mecanumbot/camera_link   child_
+frame_id: mecanumbot/camera_rgb_frame       x: 0.0       y: 0.0       z: 0.0       x: 0.0       y: 0.0       z: 0.0       w: 1.0     
+frame_id: mecanumbot/camera_rgb_frame   child_
+frame_id: mecanumbot/camera_rgb_optical_frame       x: 0.0       y: 0.0       z: 0.0       x: -0.49999984146591747       y: 0.4996018366446335       z: -0.49999984146591747       w: 0.5003981633553666     
+frame_id: mecanumbot/base_link   child_
+frame_id: mecanumbot/imu_link       x: 0.0       y: 0.0       z: 0.068       x: 0.0       y: 0.0       z: 0.0       w: 1.0     
+frame_id: mecanumbot/base_link   child_
+frame_id: mecanumbot/base_scan       x: 0.0       y: 0.0       z: 0.122       x: 0.0       y: 0.0       z: 0.0       w: 1.0
+
+===== one LiDAR scan header (no ranges) =====
+scan: frame=mecanumbot/base_scan beams=198 angle_min=0.0283 angle_max=6.2723 inc_deg=1.8130 time_inc=0.000438 scan_time=0.08633 range=[0.00, 100.00]
+imu: frame=mecanumbot/imu_link orientation_cov0=0.0 gyro_cov0=0.0 accel_cov0=0.0
+
+===== topic rates (4 s each) =====
+/mecanumbot/scan: average rate: 11.487
+/mecanumbot/odom: average rate: 49.971
+/mecanumbot/imu: average rate: 49.965
+/mecanumbot/joint_states: average rate: 49.977
+/mecanumbot/opencr_state: average rate: 100.304
+/tf: average rate: 66.577
+
+===== calibration files on the robot =====
+total 12
+drwxrwxr-x  2 ubuntu ubuntu 4096 Sep 30 12:40 .
+drwxr-x--- 35 ubuntu ubuntu 4096 Nov 25 09:56 ..
+-rw-rw-r--  1 ubuntu ubuntu 3451 Sep 30 12:40 calibrate_camera.py
+
+===== joystick profile: speed limits and neck (the values the pad uses) =====
+22:    max_lin_vel: 0.234        # m/s
+23:    max_ang_vel: 0.35        # rad/s
+27:    # to reach max_lin_vel, which read as input lag; 50 Hz brings that to
+38:      min: 4.9
+39:      max: 5.0
+40:      default: 5.0            # looking ahead, as the old teleop started
+41:      step: 0.06              # per tick while neck_up / neck_down is held
+45:      min: 1.6
+47:      max: 8.54
+48:      default: 5.12
+88:    # grained; neck_preset keeps the old jump-to-look-ahead on a click.
+89:    neck_preset: {control: button, button: LS, trigger: press, value: 5.0}
+
+===== camera V4L2 controls (read from the device) =====
+BRIGHTNESS 128
+EXPOSURE_AUTO 1
+EXPOSURE_ABSOLUTE 150
+EXPOSURE_AUTO_PRIORITY 0
+GAIN 0
+
+===== processes of interest =====
+   1706       36:12  0.6 /usr/bin/python3 /opt/ros/humble/bin/ros2 launch mecanumbot_bringup launch_mecanumbot_base.launch.py
+   2184       36:07 34.6 /usr/bin/python3 /home/ubuntu/mecanumbot_ws/install/mecanumbot_core/lib/mecanumbot_core/mecanumbot_io_node --ros-args -r __node:=mecanumbot_io_no
+   2186       36:07 26.7 /usr/bin/python3 /home/ubuntu/mecanumbot_ws/install/mecanumbot_core/lib/mecanumbot_core/mecanumbot_battery_alert --ros-args -r __node:=mecanumbot
+   2188       36:07 32.1 /usr/bin/python3 /home/ubuntu/mecanumbot_ws/install/mecanumbot_core/lib/mecanumbot_core/mecanumbot_sensorproc_node --ros-args -r __node:=mecanumb
+   2190       36:07  2.3 /home/ubuntu/mecanumbot_ws/install/ld08_driver/lib/ld08_driver/ld08_driver --ros-args -r __node:=ld08_driver_node -r __ns:=/mecanumbot --params-f
+   2192       36:07  0.2 /usr/bin/python3 /home/ubuntu/mecanumbot_ws/install/mecanumbot_led/lib/mecanumbot_led/mecanumbot_led_service --ros-args -r __node:=mecanumbot_led
+   2194       36:07  0.8 /usr/bin/python3 /home/ubuntu/mecanumbot_ws/install/mecanumbot_audio/lib/mecanumbot_audio/input_handler --ros-args -r __node:=audio_input_handler
+   2205       36:07  1.7 /opt/ros/humble/lib/joy/joy_node --ros-args -r __node:=joy_node -r __ns:=/mecanumbot --params-file /tmp/launch_params_i2ksinr1
+   2207       36:07  8.5 /usr/bin/python3 /home/ubuntu/mecanumbot_ws/install/mecanumbot_joy/lib/mecanumbot_joy/mecanumbot_joy_node --ros-args -r __node:=mecanumbot_joy_no
+   2212       36:07 55.1 /usr/bin/python3 /home/ubuntu/mecanumbot_ws/install/mecanumbot_web/lib/mecanumbot_web/mecanumbot_web_node --ros-args -r __node:=mecanumbot_web_no
+   2221       36:07  1.3 /opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_e_emoma7 --params-file /tmp/launch_pa
+   2223       36:07 17.1 /opt/ros/humble/lib/rclcpp_components/component_container_isolated --ros-args --log-level info --ros-args -r __node:=nav2_container -r __ns:=/ --
+   2785       25:31  0.0 /usr/bin/python3 -c from ros2cli.daemon.daemonize import main; main() --name ros2-daemon --ros-domain-id 0 --rmw-implementation rmw_fastrtps_cpp
+   2986       24:36  0.2 /usr/bin/python3 -c from ros2cli.daemon.daemonize import main; main() --name ros2-daemon --ros-domain-id 19 --rmw-implementation rmw_cyclonedds_c
+   8144       08:03  0.3 /usr/bin/python3 /opt/ros/humble/bin/ros2 param dump /mecanumbot/ld08_driver_node
+   9697       01:27 70.1 python3 camera_capture_node.py --ros-args -p exposure_100us:=150
+   9734       01:17 14.3 /usr/bin/python3 /opt/ros/humble/bin/ros2 bag record -o /home/ubuntu/bags/d3p_20261125_1103/bag /tf_static /tf /mecanumbot/scan /mecanumbot/openc
+
+===== camera holder =====
+9697: python3 camera_capture_node.py --ros-args -p exposure_100us:=150 
