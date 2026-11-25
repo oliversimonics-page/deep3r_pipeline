@@ -17,7 +17,7 @@ SCHEMA = {
         "camera_delta_pitch_deg": float, "camera_delta_roll_deg": float,
     },
     "scale_pose": {"min_spread_m": float},
-    "evaluation": {"slab_half_m": float, "min_range_m": float, "tolerance": float},
+    "evaluation": {"slab_half_m": float, "min_range_m": float, "tolerance": float, "floor_tol_m": float, "bootstrap_n": int},
 }
 
 

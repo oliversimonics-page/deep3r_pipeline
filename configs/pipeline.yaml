@@ -31,3 +31,5 @@ evaluation:           # C3
   slab_half_m: 0.03       # +-3 cm slab around the LiDAR plane
   min_range_m: 0.25       # drops returns from the robot body
   tolerance: 0.20         # +-20 % agreement band
+  floor_tol_m: 0.03       # a point lower than the floor by more than this counts as under the floor
+  bootstrap_n: 1000       # resamples for the confidence intervals

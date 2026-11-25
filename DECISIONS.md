@@ -52,3 +52,6 @@ Adopted in `configs/pipeline.yaml`: hfov 50.2°, vfov 29.6° (was 47.7 / 27.9, a
 
 ## 2026-11-25 — camera delta re-estimated with the calibrated field of view: pitch +0.5°, roll −1.0°
 With hfov 50.2° / vfov 29.6° the skirting-aware fit on the three recordings (63 frames) gives **pitch +0.5° (bootstrap sd 0.36°, was 0.94°), roll −1.0° (sd 0.91°)**; the objective rose from 2.39 to 2.80 (a better FOV makes the fit sharper). Review sheet: `reports/c02_overlays/random20_fov502_p05_r-10.jpg` (20 seeded random frames of the three recordings; green = floor contact, red = scan plane). Awaiting the user's sign-off (C2 visual review). The roll is still poorly determined (sd 0.9° > the 0.5° gate). *Decided by:* Claude. *Affects:* C2, C3, B scale.
+
+## 2026-11-25 — C2 closed (user sign-off)
+User reviewed `reports/c02_overlays/random20_fov502_p05_r-10.jpg` ("teljesen jó lesz"): the projection with hfov 50.2° / vfov 29.6° and camera delta pitch +0.5° / roll −1.0° is accepted for the three recordings. Open and accepted as known limits: roll sd 0.9° (> 0.5° gate), principal point and distortion not applied (centred pinhole), calibration from 2 good series (spread 3 %). The delta is valid only for neck 5.00 approached from below. Next: C3. *Decided by:* user.
