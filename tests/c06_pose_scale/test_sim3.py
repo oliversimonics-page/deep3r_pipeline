@@ -113,3 +113,39 @@ def test_deterministic():
     m = to_model(rb, 1.2, rot([1, 1, 0], 50), np.ones(3))
     a, b = fit_sim3(m, rb), fit_sim3(m, rb)
     assert np.array_equal(a["T"], b["T"]) and a["s_A"] == b["s_A"]
+
+
+def noisy_window(noise_m, extent=1.5, seed=0):
+    rb = robot_poses(seed, extent=extent)
+    m = to_model(rb, 2.0, np.eye(3), np.zeros(3))
+    r = np.random.default_rng(seed + 1)
+    rb2 = rb.copy()
+    rb2[:, :3, 3] += noise_m * r.normal(size=(S, 3))
+    return m, rb2
+
+
+def test_sigma_rel_is_zero_without_noise_and_grows_with_noise_and_shrinks_with_extent():
+    m, rb = noisy_window(0.0)
+    assert fit_sim3(m, rb)["sigma_rel"] < 1e-9
+    s_low, s_high = (fit_sim3(*noisy_window(n))["sigma_rel"] for n in (0.01, 0.04))
+    assert s_high > 3 * s_low
+    assert fit_sim3(*noisy_window(0.03, extent=0.5))["sigma_rel"] > 2 * fit_sim3(*noisy_window(0.03, extent=2.0))["sigma_rel"]
+
+
+def test_sigma_rel_predicts_the_actual_scale_error():
+    errs, preds = [], []
+    for seed in range(40):
+        m, rb = noisy_window(0.03, extent=0.6, seed=seed)
+        f = fit_sim3(m, rb)
+        errs.append(abs(f["s_A"] / 2.0 - 1))
+        preds.append(f["sigma_rel"])
+    assert 0.5 < np.sqrt(np.mean(np.square(errs))) / np.mean(preds) < 2.0          # the standard error is the right order of magnitude
+
+
+def test_sigma_gate_invalidates_a_noisy_window_and_keeps_the_scale_only_for_diagnostics():
+    m, rb = noisy_window(0.05, extent=0.5)
+    out = fit_sim3(m, rb, max_sigma_rel=0.04)
+    assert not out["valid"] and out["s_A"] is None and out["T"] is None and "standard error" in out["reason"] and out["s_A_unvalidated"] > 0
+    assert fit_sim3(m, rb)["valid"]                                                # gate off by default
+    good = fit_sim3(*noisy_window(0.005, extent=1.5), max_sigma_rel=0.04)
+    assert good["valid"] and good["sigma_rel"] < 0.04

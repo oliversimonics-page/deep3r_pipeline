@@ -26,8 +26,14 @@ geometry:             # C2
   camera_delta_pitch_deg: 6.57   # measured offset to the neck model
   camera_delta_roll_deg: -3.06
 
-scale_pose:           # C6
+scale_pose:           # C6 (pose source: slam_toolbox poses, DECISIONS.md 2026-11-25)
   min_spread_m: 0.10
+  max_sigma_rel: 0.04   # proposed: standard error of the window scale (pose noise / path extent); the worst measured window (16.6 % error) had 6.2 %, all others <= 4.3 %
+
+placement:            # C7 (proposed from the 2026-11-25 entry check, DECISIONS.md)
+  conf_quantile: 0.30       # drop the least-confident 30 % of the pixels of a window
+  max_point_range_m: 3.0    # drop points further than this from their camera: beyond 3 m the cloud is 6-45 % too near
+  min_point_range_m: 0.25   # drop points on the robot body
 
 evaluation:           # C3
   slab_half_m: 0.03       # +-3 cm slab around the LiDAR plane

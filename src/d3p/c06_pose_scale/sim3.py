@@ -27,16 +27,18 @@ def path_length(centres):
     return float(np.sum(np.linalg.norm(np.diff(c, axis=0), axis=1)))
 
 
-def fit_sim3(model_c2w, robot_c2w, min_spread=0.10, planar=False):
+def fit_sim3(model_c2w, robot_c2w, min_spread=0.10, planar=False, max_sigma_rel=None):
     """model_c2w, robot_c2w: (S, 4, 4) camera-to-world poses of the same S frames in the model frame and in the robot/map frame.
     Rotation: chordal mean of R_robot_i @ R_model_i^T. Scale and translation: least squares on the camera centres with the rotation fixed.
     planar=True fits scale and translation on the horizontal (x, y) components only (the robot moves in a plane).
     Validity gate: the robot's camera-centre spread (diameter) must be >= min_spread; an invalid window gets NO scale (s_A = None).
-    Returns dict: valid, reason, s_A, R, t, T (4x4 Sim(3)), spread_m, rot_residual_deg (per frame), pos_rms_m, path_ratio (robot path / model path)."""
+    Second gate (max_sigma_rel, off by default): the standard error of the scale, sigma_rel = pos_rms / sqrt(sum |centred robot centres|^2), i.e. the position noise
+    of the fit relative to the extent of the path; a window above the limit is invalid (its scale is kept in s_A_unvalidated for diagnostics only).
+    Returns dict: valid, reason, s_A, R, t, T (4x4 Sim(3)), spread_m, rot_residual_deg (per frame), pos_rms_m, path_ratio (robot path / model path), sigma_rel."""
     Mc, Rc = np.asarray(model_c2w, float), np.asarray(robot_c2w, float)
     pm, pr = Mc[:, :3, 3], Rc[:, :3, 3]
     sp = spread(pr)
-    out = {"valid": False, "reason": None, "s_A": None, "R": None, "t": None, "T": None, "spread_m": sp, "rot_residual_deg": None, "pos_rms_m": None, "path_ratio": None}
+    out = {"valid": False, "reason": None, "s_A": None, "R": None, "t": None, "T": None, "spread_m": sp, "rot_residual_deg": None, "pos_rms_m": None, "path_ratio": None, "sigma_rel": None}
     if sp < min_spread:
         out["reason"] = f"camera-centre spread {sp:.3f} m < {min_spread} m"
         return out
@@ -57,6 +59,11 @@ def fit_sim3(model_c2w, robot_c2w, min_spread=0.10, planar=False):
     res_pos = pr - (s * pm @ R.T + t)
     rres = [rotation_angle_deg(R @ Mc[i, :3, :3] @ Rc[i, :3, :3].T) for i in range(len(Mc))]
     pl = path_length(pm)
-    out.update({"valid": True, "s_A": s, "R": R, "t": t, "T": T, "rot_residual_deg": np.array(rres), "pos_rms_m": float(np.sqrt(np.mean(np.sum(res_pos ** 2, axis=1)))),
+    pos_rms = float(np.sqrt(np.mean(np.sum(res_pos ** 2, axis=1))))
+    sigma_rel = float(pos_rms / np.sqrt(np.sum(b ** 2)))
+    if max_sigma_rel is not None and sigma_rel > max_sigma_rel:
+        out.update({"reason": f"scale standard error {sigma_rel:.3f} > {max_sigma_rel}", "sigma_rel": sigma_rel, "s_A_unvalidated": s, "pos_rms_m": pos_rms})
+        return out
+    out.update({"valid": True, "sigma_rel": sigma_rel, "s_A": s, "R": R, "t": t, "T": T, "rot_residual_deg": np.array(rres), "pos_rms_m": float(np.sqrt(np.mean(np.sum(res_pos ** 2, axis=1)))),
                 "path_ratio": float(path_length(pr) / pl) if pl > 0 else None})
     return out
