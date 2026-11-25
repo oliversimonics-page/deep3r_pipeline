@@ -1,0 +1,351 @@
+{
+ "gpu": "NVIDIA RTX A4000",
+ "torch": "2.5.1+cu121",
+ "math_kernel_excluded": true,
+ "recordings": {
+  "d3p_20261125_1118": [
+   {
+    "window": 0,
+    "ms": 4710,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     51.63,
+     30.19
+    ],
+    "repeat": {
+     "centre_diff_rel_to_spread_max": 0.0,
+     "rotation_diff_deg_max": 0.021184247462231517,
+     "depth_rel_diff_median": 0.0,
+     "depth_rel_diff_p99": 0.0
+    }
+   },
+   {
+    "window": 1,
+    "ms": 4436,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     51.34,
+     30.04
+    ]
+   },
+   {
+    "window": 2,
+    "ms": 4472,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     50.31,
+     29.3
+    ]
+   },
+   {
+    "window": 3,
+    "ms": 4507,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     50.34,
+     29.39
+    ]
+   },
+   {
+    "window": 4,
+    "ms": 4534,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     49.64,
+     28.87
+    ]
+   },
+   {
+    "window": 5,
+    "ms": 4553,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     49.96,
+     29.14
+    ]
+   },
+   {
+    "window": 6,
+    "ms": 4571,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     50.98,
+     29.68
+    ]
+   },
+   {
+    "window": 7,
+    "ms": 4585,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     50.33,
+     29.22
+    ]
+   }
+  ],
+  "d3p_20261125_1122": [
+   {
+    "window": 0,
+    "ms": 4595,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     51.38,
+     29.99
+    ],
+    "repeat": {
+     "centre_diff_rel_to_spread_max": 0.0,
+     "rotation_diff_deg_max": 0.020230533147218812,
+     "depth_rel_diff_median": 0.0,
+     "depth_rel_diff_p99": 0.0
+    }
+   },
+   {
+    "window": 1,
+    "ms": 4612,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     52.68,
+     30.88
+    ]
+   },
+   {
+    "window": 2,
+    "ms": 4623,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     51.96,
+     30.32
+    ]
+   },
+   {
+    "window": 3,
+    "ms": 4635,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     49.11,
+     28.65
+    ]
+   },
+   {
+    "window": 4,
+    "ms": 4639,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     51.66,
+     30.16
+    ]
+   },
+   {
+    "window": 5,
+    "ms": 4644,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     51.29,
+     29.94
+    ]
+   },
+   {
+    "window": 6,
+    "ms": 4650,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     50.61,
+     29.53
+    ]
+   },
+   {
+    "window": 7,
+    "ms": 4656,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     51.48,
+     29.95
+    ]
+   },
+   {
+    "window": 8,
+    "ms": 4664,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     51.41,
+     29.89
+    ]
+   },
+   {
+    "window": 9,
+    "ms": 4675,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     51.7,
+     30.1
+    ]
+   },
+   {
+    "window": 10,
+    "ms": 4679,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     50.96,
+     29.84
+    ]
+   },
+   {
+    "window": 11,
+    "ms": 4688,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     50.93,
+     29.81
+    ]
+   }
+  ],
+  "d3p_20261125_1124": [
+   {
+    "window": 0,
+    "ms": 4696,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     51.37,
+     30.08
+    ],
+    "repeat": {
+     "centre_diff_rel_to_spread_max": 0.0,
+     "rotation_diff_deg_max": 0.026919685532678768,
+     "depth_rel_diff_median": 0.0,
+     "depth_rel_diff_p99": 0.0
+    }
+   },
+   {
+    "window": 1,
+    "ms": 4692,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     52.46,
+     30.72
+    ]
+   },
+   {
+    "window": 2,
+    "ms": 4698,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     52.17,
+     30.49
+    ]
+   },
+   {
+    "window": 3,
+    "ms": 4705,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     50.56,
+     29.38
+    ]
+   },
+   {
+    "window": 4,
+    "ms": 4709,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     51.46,
+     29.96
+    ]
+   },
+   {
+    "window": 5,
+    "ms": 4712,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     52.46,
+     30.53
+    ]
+   },
+   {
+    "window": 6,
+    "ms": 4720,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     52.76,
+     30.74
+    ]
+   },
+   {
+    "window": 7,
+    "ms": 4726,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     52.13,
+     30.36
+    ]
+   },
+   {
+    "window": 8,
+    "ms": 4719,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     49.86,
+     28.87
+    ]
+   },
+   {
+    "window": 9,
+    "ms": 4719,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     49.86,
+     29.31
+    ]
+   },
+   {
+    "window": 10,
+    "ms": 4714,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     49.4,
+     28.91
+    ]
+   },
+   {
+    "window": 11,
+    "ms": 4717,
+    "peak_mem_gb": 8.34,
+    "problems": [],
+    "fov_deg_median": [
+     49.58,
+     28.98
+    ]
+   }
+  ]
+ }
+}
