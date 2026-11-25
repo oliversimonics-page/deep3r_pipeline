@@ -125,8 +125,8 @@ ros-humble-slam-toolbox 2.6.10-1jammy.20260426.081052
 /tf_static [tf2_msgs/msg/TFMessage]
 
 ===== ros parameters (key nodes) =====
---- /mecanumbot/ld08_driver_node
---- /mecanumbot/mecanumbot_joy_node
+--- /mecanumbotConnection to 192.168.0.240 closed by remote host.
+e
 /mecanumbot/mecanumbot_joy_node:
   ros__parameters:
     profile: auto

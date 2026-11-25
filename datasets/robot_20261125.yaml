@@ -1,0 +1,39 @@
+version: 1
+notes: {}
+files:
+- path: d3p_20261125_1118/bag/bag_0.db3
+  size: 237187072
+  sha256: 21cf09fe96cbb4ccb578c02f7f23e3af15e5150b888feb950ea9c244b7520bf4
+- path: d3p_20261125_1118/bag/metadata.yaml
+  size: 9353
+  sha256: bd9c5fa4099ef2ee39adbbf79c82286105be4e937e6993e3446a0ee071f17d51
+- path: d3p_20261125_1118/camera_node.log
+  size: 4254
+  sha256: 8a5be418745f7e76a8c41cbd7f332a00af2c1a9de56a0bee1429d58829dcd11d
+- path: d3p_20261125_1118/session_info_start.txt
+  size: 13578
+  sha256: 83a9e0aa36566e090d92ec8d3833c62443d83fa7c6f50c2e3dec43179df67291
+- path: d3p_20261125_1122/bag/bag_0.db3
+  size: 223637504
+  sha256: b9bd6f4aff117c745e8d8bf9fdf7e97f640f7e576c52c67aded4eddfc3caf50d
+- path: d3p_20261125_1122/bag/metadata.yaml
+  size: 9352
+  sha256: 40ff56d4a059baae7398015997698c825d41b5816eb0f930b6f83c8acfaf36ba
+- path: d3p_20261125_1122/camera_node.log
+  size: 4115
+  sha256: 3a1235bf1fe8a1fce13507036736aa4e67eb8bae552ab3facfc7486a8cd34435
+- path: d3p_20261125_1122/session_info_start.txt
+  size: 13605
+  sha256: 23787318f8c518ddef5f6eb6436a58f0c5cfb072e1e898a97950fc39191f283d
+- path: d3p_20261125_1124/bag/bag_0.db3
+  size: 231403520
+  sha256: 3401cba8acd1828c5ae85b2436f45f82f1abb18584b330e717d4817ef35732c1
+- path: d3p_20261125_1124/bag/metadata.yaml
+  size: 9353
+  sha256: f08acd013676b560c8fdd8220d894cf7f0073c72cc46020b8163e737dee110d7
+- path: d3p_20261125_1124/camera_node.log
+  size: 5153
+  sha256: 8824400a0e1ff988ac2ecdc1519c77dd30c77c4c47aa21075a6af82fc01ad582
+- path: d3p_20261125_1124/session_info_start.txt
+  size: 13601
+  sha256: 68a1f4191070de6a25f9a25b17e1f4d1f6e60b4fadd265d8bf3d3759932f2035

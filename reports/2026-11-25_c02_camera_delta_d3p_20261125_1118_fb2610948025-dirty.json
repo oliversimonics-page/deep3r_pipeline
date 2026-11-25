@@ -1,0 +1,57 @@
+{
+  "component": "c02_camera_delta_d3p_20261125_1118",
+  "time_utc": "2026-11-25T10:30:43Z",
+  "git": {
+    "commit": "fb2610948025",
+    "dirty": true
+  },
+  "config_hash": "8d3c05dccd862c70",
+  "env": {
+    "python": "3.12.4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.5",
+    "yaml": "6.0.3",
+    "pytest": "9.2.0",
+    "rosbags": "?"
+  },
+  "results": {
+    "recording": "d3p_20261125_1118",
+    "frames_used": 16,
+    "step_s": 3.0,
+    "camera_delta_pitch_deg": -0.75,
+    "camera_delta_roll_deg": -0.5,
+    "bootstrap_sd_pitch_deg": 0.32,
+    "bootstrap_sd_roll_deg": 1.03,
+    "bootstrap_95pct_pitch_deg": [
+      -1.5,
+      -0.5
+    ],
+    "bootstrap_95pct_roll_deg": [
+      -3.0,
+      0.5
+    ],
+    "score_at_best": 3.278,
+    "score_at_best_roll_row_mean_over_pitch": 0.94,
+    "score_at_configured_legacy_delta": 0.791,
+    "pitch_profile_at_best_roll": {
+      "-8.00": 0.712,
+      "-7.00": 0.573,
+      "-6.00": 0.252,
+      "-5.00": 0.613,
+      "-4.00": 0.496,
+      "-3.00": 0.982,
+      "-2.00": 1.199,
+      "-1.00": 2.005,
+      "+0.00": 1.611,
+      "+1.00": 1.493,
+      "+2.00": 0.942,
+      "+3.00": 0.83,
+      "+4.00": 0.726,
+      "+5.00": 0.808,
+      "+6.00": 0.728,
+      "+7.00": 0.859,
+      "+8.00": 1.112
+    },
+    "method": "floor-contact points of the LiDAR beams (0.6-5 m) vs vertical image edge energy; grid search; bootstrap over frames"
+  }
+}

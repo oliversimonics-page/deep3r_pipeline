@@ -23,11 +23,14 @@ step_s = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
 FLOOR_Z = -0.01          # floor in the base frame (base_link is 0.01 m above the floor)
 PITCH = np.arange(-8.0, 8.01, 0.25)
 ROLL = np.arange(-5.0, 5.01, 0.5)
-rec = extract_recording(bag, topic, "/mecanumbot/scan", identity_map=True)
 cam = PinholeCamera.from_fov(1280, 720, g["hfov_deg"], g["vfov_deg"])
-fps = 1 / np.median(np.diff([f.t for f in rec.frames]))
-sel = rec.frames[:: max(1, int(round(fps * step_s)))]
-print("frames used", len(sel), "of", len(rec.frames), "fps %.2f" % fps, flush=True)
+sel, n_all = [], 0
+for one in bag.split(","):                      # several bags with the same neck pose can be pooled: comma-separated
+    rec = extract_recording(one, topic, "/mecanumbot/scan", identity_map=True)
+    fps = 1 / np.median(np.diff([f.t for f in rec.frames]))
+    sel += rec.frames[:: max(1, int(round(fps * step_s)))]
+    n_all += len(rec.frames)
+print("frames used", len(sel), "of", n_all, flush=True)
 
 
 def score_frame(f):

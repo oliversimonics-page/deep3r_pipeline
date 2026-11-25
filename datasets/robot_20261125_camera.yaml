@@ -1,0 +1,15 @@
+# Camera tilt offset (D = rot_x(pitch) * rot_z(roll), applied to the TF camera pose) for the standard capture pose: neck 5.00 approached from below,
+# TF camera pitch -1.45 deg. The pose is repeatable to 0.07 px when approached from below, so the three recordings share one delta.
+recordings: [d3p_20261125_1118, d3p_20261125_1122, d3p_20261125_1124]
+pooled:               # skirting-aware fit (c02_estimate_delta_skirt.py), 61 usable frames (every 4 s of all three recordings), grid 0.25 deg / 0.5 deg
+  camera_delta_pitch_deg: 0.25
+  camera_delta_roll_deg: -1.0
+  bootstrap_sd_pitch_deg: 0.94
+  bootstrap_sd_roll_deg: 1.12
+  skirting_model: a second edge at 8 cm scored lower than the single floor edge (1.75 vs 2.39), so the floor-edge model stands
+superseded: >
+  The first estimator (c02_estimate_delta.py) gave pitch -2.0 / roll 0.0 (per recording -0.75 / -2.0 / -2.0): it locked onto the TOP edge of the dark skirting
+  board along the walls, so the floor contact points sat about 2 deg too high (user review 2026-11-25; the neck-4.90 test clip, +0.25 / -3.0, had looked right).
+caveat: the edge-energy objective has two peaks (skirting top and bottom); the bootstrap sd is large (0.9 deg pitch, 1.1 deg roll). The overlays reports/c02_overlays/delta_check_{1118,1122,1124}.jpg at +0.25 / -1.0 need the user sign-off.
+estimated_by: scripts/c02_estimate_delta.py (comma-separated bags pool the frames); reports/*c02_camera_delta_d3p_20261125_*
+intrinsics_assumed: {hfov_deg: 47.7, vfov_deg: 27.9, width: 1280, height: 720}   # not calibrated yet (P3); the test clips show a printed checkerboard

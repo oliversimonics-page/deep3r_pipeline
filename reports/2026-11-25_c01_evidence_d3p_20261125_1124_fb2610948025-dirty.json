@@ -1,0 +1,57 @@
+{
+  "component": "c01_evidence_d3p_20261125_1124",
+  "time_utc": "2026-11-25T10:30:04Z",
+  "git": {
+    "commit": "fb2610948025",
+    "dirty": true
+  },
+  "config_hash": "8d3c05dccd862c70",
+  "env": {
+    "python": "3.12.4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.5",
+    "yaml": "6.0.3",
+    "pytest": "9.2.0",
+    "rosbags": "?"
+  },
+  "results": {
+    "recording": "d3p_20261125_1124",
+    "map_frame": "odom (identity)",
+    "frames": 2599,
+    "images_in_bag": 2659,
+    "images_after_trim": 2599,
+    "dropped": {
+      "odom": 0,
+      "head": 0,
+      "scan": 0,
+      "map": 0
+    },
+    "trim_s": [
+      1.0,
+      1.0
+    ],
+    "contract_problems_at_configured_min_fps": [],
+    "meets_25_fps": true,
+    "image_fps_median": 31.24,
+    "image_fps_mean": 29.99,
+    "image_gap_ms_max": 68.0,
+    "scan_dt_header_ms": {
+      "median": -40.6,
+      "max_abs": 91.6
+    },
+    "scan_dt_sector_ms": {
+      "median": 1.5,
+      "max_abs": 49.7
+    },
+    "camera_pitch_deg_from_tf": {
+      "min": -1.45,
+      "max": -1.45,
+      "pct_frames_within_0.5deg_of_median": 100.0
+    },
+    "stripe_visible": {
+      "frames_sampled": 260,
+      "median_points_in_image": 23,
+      "pct_frames_with_ge_8_points": 100.0
+    }
+  }
+}

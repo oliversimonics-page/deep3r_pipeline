@@ -24,10 +24,9 @@ neck:
     Higher than the 2026-11-18 session (4.76, TF -8.4 deg), as requested: the scan stripe sits mid-image (about 55% down) for walls at 2-3 m,
     visible down to 0.35 m range, the floor is still visible beyond about 0.8 m. Deciding image: reports/c02_overlays/neck_test_n500.jpg (frame #150).
   tested_values: [4.76, 4.90, 5.00, 5.10]  # 5.10 shows almost no floor; 4.76 is the old, lower view
-  fitted_camera_delta_deg:                  # PROVISIONAL, 19 static frames of a short test clip each; per-recording re-estimate required
-    n_4.76: {pitch: -0.5, roll: -2.0}
-    n_4.90: {pitch: 0.25, roll: -3.0}
-    n_5.00: {pitch: -0.75, roll: -1.5}
+  fitted_camera_delta_deg:                  # skirting-aware fit on the three recordings of 2026-11-25 (datasets/robot_20261125_camera.yaml), pending user sign-off
+    n_5.00: {pitch: 0.25, roll: -1.0, bootstrap_sd: [0.94, 1.12]}
+    note: the earlier clip estimates (-0.5 / 0.25 / -0.75 at 4.76 / 4.90 / 5.00) were biased by the skirting top edge, except 4.90 which looked right
   gripper_command: {gl_pos: 5.12, gr_pos: 5.12}   # the pad profile default
 
 joystick_profiles:                          # ~/mecanumbot_ws/src/mecanumbot/mecanumbot_description/config/joystick/{generic,ps4,xbox360}.yaml
