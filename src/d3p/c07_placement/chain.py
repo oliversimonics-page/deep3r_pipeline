@@ -11,7 +11,7 @@ from d3p.c07_placement.placement import frame_owners, window_points
 
 def build_recording_cloud(rec, windows_meta, c05_dir, name, cfg, camera_delta_deg):
     """rec: Recording whose T_map_base are the poses to use (slam_toolbox); windows_meta: the 'windows' list of windows.json; c05_dir/<name>/window_NNN.npz: VGGT-Omega output.
-    Returns dict: points (N,3), frame (N,), windows (rows with validity, s_A, sigma_rel, rotation residual, point counts), owners {frame: window id}."""
+    Returns dict: points (N,3), frame (N,), uv (N,2) pixel in the depth map, window (N,) id of the owning window, windows (rows with validity, s_A, sigma_rel, rotation residual, point counts), owners {frame: window id}."""
     pl, sp = cfg["placement"], cfg["scale_pose"]
     dp, dr = camera_delta_deg
     wins, zs, fits = [], {}, {}
@@ -40,7 +40,8 @@ def build_recording_cloud(rec, windows_meta, c05_dir, name, cfg, camera_delta_de
             row["s_A_unvalidated"] = None if fit.get("s_A_unvalidated") is None else round(fit["s_A_unvalidated"], 3)
             row["sigma_rel"] = None if fit["sigma_rel"] is None else round(fit["sigma_rel"], 4)
         rows.append(row)
-    return {"points": np.concatenate([c["points"] for c in chunks]), "frame": np.concatenate([c["frame"] for c in chunks]), "windows": rows, "owners": owners}
+    wid = np.concatenate([np.full(len(c["points"]), w["id"]) for c, w in zip(chunks, [w for w in wins if w["valid"]])])
+    return {"points": np.concatenate([c["points"] for c in chunks]), "frame": np.concatenate([c["frame"] for c in chunks]), "uv": np.concatenate([c["uv"] for c in chunks]), "window": wid, "windows": rows, "owners": owners}
 
 
 def cloud_digest(points, frames):

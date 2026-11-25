@@ -25,7 +25,7 @@ def window_points(depth, conf, K, c2w, sim3, frame_ids, keep_frames, conf_quanti
     depth (S,H,W), conf (S,H,W), K (S,3,3), c2w (S,4,4) in the model frame; sim3 = (s, R, t) with p_map = s R p_model + t; frame_ids: absolute index of each of the S frames;
     keep_frames: set of absolute indices to output (the frames this window owns). The confidence threshold is the `conf_quantile` of all valid pixels of the WINDOW
     (so it does not depend on which frames are kept); a point is kept if its distance from its camera (in metres: s * model distance) lies in [min_range_m, max_range_m].
-    Returns dict: points (N,3) float64 map frame, frame (N,) absolute frame index, range_m (N,)."""
+    Returns dict: points (N,3) float64 map frame, frame (N,) absolute frame index, range_m (N,), uv (N,2) int16 pixel (u, v) in the depth map (for colouring)."""
     s, R, t = sim3
     d32, c32 = np.asarray(depth, np.float32), np.asarray(conf, np.float32)
     S, H, W = d32.shape
@@ -33,7 +33,7 @@ def window_points(depth, conf, K, c2w, sim3, frame_ids, keep_frames, conf_quanti
     thr = float(np.quantile(c32[valid], conf_quantile)) if valid.any() else np.inf
     v, u = np.mgrid[0:H:step, 0:W:step]
     pix = np.stack([u.reshape(-1), v.reshape(-1), np.ones(u.size)], 1).astype(np.float64)
-    pts, fr, rr = [], [], []
+    pts, fr, rr, uvs = [], [], [], []
     for k in range(S):
         if frame_ids[k] not in keep_frames:
             continue
@@ -46,6 +46,7 @@ def window_points(depth, conf, K, c2w, sim3, frame_ids, keep_frames, conf_quanti
         pts.append(s * Xw @ R.T + t)
         fr.append(np.full(m2.sum(), frame_ids[k]))
         rr.append(r[m2])
+        uvs.append(pix[m][m2][:, :2].astype(np.int16))
     if not pts:
-        return {"points": np.zeros((0, 3)), "frame": np.zeros(0, int), "range_m": np.zeros(0)}
-    return {"points": np.concatenate(pts), "frame": np.concatenate(fr), "range_m": np.concatenate(rr)}
+        return {"points": np.zeros((0, 3)), "frame": np.zeros(0, int), "range_m": np.zeros(0), "uv": np.zeros((0, 2), np.int16)}
+    return {"points": np.concatenate(pts), "frame": np.concatenate(fr), "range_m": np.concatenate(rr), "uv": np.concatenate(uvs)}
