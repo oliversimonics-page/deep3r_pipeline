@@ -118,3 +118,15 @@ def test_bootstrap_ci_contains_the_truth_and_shrinks_with_n():
     assert lo1 < 5.0 < hi1 and lo2 < 5.0 < hi2 and (hi2 - lo2) < (hi1 - lo1)
     assert bootstrap_ci(small, np.mean, n=500) == (e1, lo1, hi1)    # same seed -> identical
     assert all(np.isnan(bootstrap_ci([], np.mean)))
+
+
+def test_low_quantile_compares_the_first_surface_of_a_layered_cloud():
+    r = room_scan()
+    near = cloud_of(r, 1.0)
+    far = cloud_of(r, 1.6)                                           # a second layer behind the wall along every bearing (e.g. seen from another pose)
+    both = np.vstack([near, far])
+    med = slab_agreement(both, r, ANG[0], INC)
+    first = slab_agreement(both, r, ANG[0], INC, quantile=0.2)
+    assert abs(first["median_ratio"] - 1.0) < 0.01 and first["hit_rate"] == 1.0
+    assert med["median_ratio"] > 1.1                                  # the median is pulled towards the second layer
+    assert slab_agreement(near, r, ANG[0], INC, quantile=0.5)["median_ratio"] == slab_agreement(near, r, ANG[0], INC)["median_ratio"]

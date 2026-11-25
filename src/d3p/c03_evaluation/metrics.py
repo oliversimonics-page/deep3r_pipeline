@@ -3,14 +3,16 @@
 import numpy as np
 
 
-def slab_agreement(points_lidar, ranges, angle_min, angle_increment, slab_half=0.03, min_range=0.25, tolerance=0.20, beam_subset=None):
+def slab_agreement(points_lidar, ranges, angle_min, angle_increment, slab_half=0.03, min_range=0.25, tolerance=0.20, beam_subset=None, quantile=0.5):
     """LiDAR-slice agreement of a point cloud with one scan.
 
     points_lidar: (N, 3) cloud in the LiDAR frame (z = 0 is the scan plane). For every valid beam the cloud range is the median horizontal range of the
     slab points (|z| <= slab_half) whose bearing lies inside the beam's angular bin; ratio = cloud range / LiDAR range.
     Returns dict: n_beams (valid), coverage (valid beams with cloud points), hit_rate (ratio within +-tolerance, over valid beams: a beam without
     cloud points counts as a miss), median_ratio (over covered beams), ratios (per beam, NaN where uncovered), beam_index.
-    beam_subset: optional index array; only these beams are evaluated (leave-one-out)."""
+    beam_subset: optional index array; only these beams are evaluated (leave-one-out).
+    quantile: which cloud range of the bin is compared (0.5 = median, the default; a low value such as 0.2 compares the FIRST surface, which is what a LiDAR
+    returns when the cloud holds several layers along one bearing, as a fused multi-window cloud does)."""
     r = np.asarray(ranges, float)
     valid = np.isfinite(r) & (r >= min_range) & (r < 99.0)
     idx = np.arange(len(r)) if beam_subset is None else np.asarray(beam_subset)
@@ -24,7 +26,7 @@ def slab_agreement(points_lidar, ranges, angle_min, angle_increment, slab_half=0
     for k, i in enumerate(sel):
         m = bin_of == i
         if m.any():
-            ratios[k] = np.median(rng_p[m]) / r[i]
+            ratios[k] = np.quantile(rng_p[m], quantile) / r[i]
     covered = np.isfinite(ratios)
     hit = covered & (np.abs(ratios - 1.0) <= tolerance)
     n = len(sel)
