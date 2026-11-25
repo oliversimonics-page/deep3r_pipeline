@@ -55,3 +55,12 @@ With hfov 50.2° / vfov 29.6° the skirting-aware fit on the three recordings (6
 
 ## 2026-11-25 — C2 closed (user sign-off)
 User reviewed `reports/c02_overlays/random20_fov502_p05_r-10.jpg` ("teljesen jó lesz"): the projection with hfov 50.2° / vfov 29.6° and camera delta pitch +0.5° / roll −1.0° is accepted for the three recordings. Open and accepted as known limits: roll sd 0.9° (> 0.5° gate), principal point and distortion not applied (centred pinhole), calibration from 2 good series (spread 3 %). The delta is valid only for neck 5.00 approached from below. Next: C3. *Decided by:* user.
+
+## 2026-11-25 — C4: keyframe rule 0.05 m / 3° kept; windows of 32 keyframes, overlap 8, tail aligned to the end
+Windows per rule on the three recordings (`reports/2026-11-25_c04_windows_*`), keyframes / windows / A-invalid windows (pose-scale spread < 0.10 m, spread = diameter of the camera centres):
+- every 4th frame (old rule): 678/634/650 keyframes → 28/27/27 windows, 8 A-invalid in 1118 (29 %: the 22 s standing phase), 0 in the others; a window lasts only 4.1 s (little baseline).
+- every 15th frame: 8/7/7 windows, 0 A-invalid.
+- **motion 0.05 m or 3° (configured)**: 185/279/289 keyframes → 8/12/12 windows, 0 A-invalid, median spread 0.94/1.09/1.06 m, 9–12 s per window, 1 tail window each.
+- motion 0.03 m / 2°: 12/19/19 windows; 0.08 m / 5°: 5/7/8 windows; 0.10 m / 8°: 3/6/6 windows.
+The thresholds are proposed values kept for now, to be re-tuned once VGGT-Ω outputs exist (C5/C6): too sparse sampling may starve the model of overlap between neighbouring keyframes, too dense gives short windows. Consequence to keep in mind: the motion rule drops standing periods completely (1118 has ~22 s of standing and 6 s of turning in place), so those windows no longer exist for the stripe scale B (which is meant to work when A is invalid); if the stripe scale is to be tested on standing robots, C9 needs a separate rule (e.g. a time-based fallback keyframe while standing).
+Gate check: unit tests green (101 tests), no window shorter than 32 (a recording with fewer than 32 keyframes gets none), overlap exactly 8 except the aligned tail window (1 per recording), A-invalid share reported, window lists byte-identical in two independent runs (sha256 f61a3dc6f091ece8 / 736e7f401d1e8259 / 3e8ecfe01f0a4323). *Decided by:* Claude. *Affects:* C5–C11.

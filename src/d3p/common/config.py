@@ -10,7 +10,7 @@ SCHEMA = {
     "version": int,
     "project": {"name": str},
     "contract": {"min_image_fps": float},
-    "windowing": {"window": int, "overlap": int, "min_spread_m": float},
+    "windowing": {"window": int, "overlap": int, "min_spread_m": float, "keyframe_min_dist_m": float, "keyframe_min_yaw_deg": float},
     "geometry": {
         "hfov_deg": float, "vfov_deg": float, "image_width": int, "image_height": int,
         "lidar_height_m": float, "camera_height_m": float,

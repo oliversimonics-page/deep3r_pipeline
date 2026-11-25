@@ -12,7 +12,9 @@ contract:             # C1
 windowing:            # C4
   window: 32          # keyframes per VGGT window (measured earlier: fits a Titan RTX)
   overlap: 8
-  min_spread_m: 0.10  # camera-centre spread needed for the pose-based scale (MIN_SPREAD in the old scripts)
+  min_spread_m: 0.10  # camera-centre spread (diameter: largest pairwise distance) needed for the pose-based scale
+  keyframe_min_dist_m: 0.05   # proposed: a new keyframe after this much translation ...
+  keyframe_min_yaw_deg: 3.0   # ... or this much rotation since the last keyframe (to be tuned on the 3 recordings)
 
 geometry:             # C2
   hfov_deg: 50.2      # checkerboard calibration 2026-11-25 (2 good series, DECISIONS.md); was 47.7 assumed
