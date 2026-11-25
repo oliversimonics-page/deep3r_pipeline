@@ -2,10 +2,10 @@
 # TF camera pitch -1.45 deg. The pose is repeatable to 0.07 px when approached from below, so the three recordings share one delta.
 recordings: [d3p_20261125_1118, d3p_20261125_1122, d3p_20261125_1124]
 pooled:               # skirting-aware fit (c02_estimate_delta_skirt.py), 61 usable frames (every 4 s of all three recordings), grid 0.25 deg / 0.5 deg
-  camera_delta_pitch_deg: 0.25
+  camera_delta_pitch_deg: 0.5
   camera_delta_roll_deg: -1.0
-  bootstrap_sd_pitch_deg: 0.94
-  bootstrap_sd_roll_deg: 1.12
+  bootstrap_sd_pitch_deg: 0.36
+  bootstrap_sd_roll_deg: 0.91
   skirting_model: a second edge at 8 cm scored lower than the single floor edge (1.75 vs 2.39), so the floor-edge model stands
 superseded: >
   The first estimator (c02_estimate_delta.py) gave pitch -2.0 / roll 0.0 (per recording -0.75 / -2.0 / -2.0): it locked onto the TOP edge of the dark skirting

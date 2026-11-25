@@ -25,7 +25,7 @@ neck:
     visible down to 0.35 m range, the floor is still visible beyond about 0.8 m. Deciding image: reports/c02_overlays/neck_test_n500.jpg (frame #150).
   tested_values: [4.76, 4.90, 5.00, 5.10]  # 5.10 shows almost no floor; 4.76 is the old, lower view
   fitted_camera_delta_deg:                  # skirting-aware fit on the three recordings of 2026-11-25 (datasets/robot_20261125_camera.yaml), pending user sign-off
-    n_5.00: {pitch: 0.25, roll: -1.0, bootstrap_sd: [0.94, 1.12]}
+    n_5.00: {pitch: 0.5, roll: -1.0, bootstrap_sd: [0.36, 0.91]}   # with the calibrated FOV 50.2 x 29.6
     note: the earlier clip estimates (-0.5 / 0.25 / -0.75 at 4.76 / 4.90 / 5.00) were biased by the skirting top edge, except 4.90 which looked right
   gripper_command: {gl_pos: 5.12, gr_pos: 5.12}   # the pad profile default
 
