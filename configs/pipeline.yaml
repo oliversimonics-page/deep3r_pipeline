@@ -40,12 +40,16 @@ stripe:               # C8/C9 (proposed; to be fixed after the measurements, DEC
   max_range_m: 8.0          # LDS-02 e-manual: 8 m
   edge_rel_grad: 0.10       # model depth edge: relative depth change per pixel above this
   edge_dilate_px: 5         # the edge mask is grown by this many pixels
-  conf_quantile: 0.30       # drop the least-confident 30 % of the window pixels
+  conf_quantile: 0.10       # drop the least-confident 10 % of the window pixels (C9: 30 % cost 28 % of the pairs and invalidated 4 windows at equal accuracy)
   margin_px: 8              # keep this far from the depth-map border
   min_pairs_view: 15        # a view with fewer usable pairs is marked weak
   min_pairs_window: 150     # a window needs at least this many usable pairs for a stripe scale
   min_views_window: 8       # ... from at least this many views
   mad_gate: 3.0             # ratios further than this many scaled MADs from the median are dropped
+  min_inlier_fraction: 0.5  # a window whose inlier share is below this has no stripe scale
+  max_se_rel: 0.05          # proposed: bootstrap (over views) standard error of the window scale above this = invalid
+  narrow_spread: 1.3        # p95/p5 of the optical-axis distances below this: the window is flagged narrow (estimate kept)
+  bootstrap_n: 200          # view resamples for the standard error
 
 evaluation:           # C3
   slab_half_m: 0.03       # +-3 cm slab around the LiDAR plane
