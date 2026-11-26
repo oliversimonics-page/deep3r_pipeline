@@ -1,0 +1,2076 @@
+{
+  "component": "c10_baselines",
+  "time_utc": "2026-11-26T18:01:32Z",
+  "git": {
+    "commit": "64e7e5f50e95",
+    "dirty": true
+  },
+  "config_hash": "a2aa218680167b8e",
+  "env": {
+    "python": "3.12.4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.5",
+    "yaml": "6.0.3",
+    "pytest": "9.2.0",
+    "rosbags": "?"
+  },
+  "results": {
+    "config": {
+      "sector_deg": 10.0,
+      "max_range_m": 3.0,
+      "da_model": "depth-anything/Depth-Anything-V2-Large-hf (CC-BY-NC-4.0)",
+      "ma_dirs": [
+        "data\\c10\\ma",
+        "data\\c10\\ma_apache"
+      ]
+    },
+    "recordings": {
+      "d3p_20261125_1118": {
+        "notes": {
+          "DA_views_valid": "114/169",
+          "DA_invalid_reasons": {
+            "5 pairs": 11,
+            "7 pairs": 14,
+            "range spread": 10,
+            "6 pairs": 12,
+            "4 pairs": 4,
+            "3 pairs": 4
+          },
+          "MA[ma]_img_output_vs_robot_poses": {
+            "windows": 8,
+            "scale_median": 0.404,
+            "scale_p10_p90": [
+              0.208,
+              0.595
+            ],
+            "pos_rms_m_median": 0.055,
+            "rot_resid_median_deg": 2.27
+          },
+          "MA[ma]_img_K_output_vs_robot_poses": {
+            "windows": 8,
+            "scale_median": 0.402,
+            "scale_p10_p90": [
+              0.242,
+              0.526
+            ],
+            "pos_rms_m_median": 0.038,
+            "rot_resid_median_deg": 1.92
+          },
+          "MA[ma]_img_K_pose_output_vs_robot_poses": {
+            "windows": 8,
+            "scale_median": 0.992,
+            "scale_p10_p90": [
+              0.931,
+              1.175
+            ],
+            "pos_rms_m_median": 0.013,
+            "rot_resid_median_deg": 0.28
+          },
+          "MA[ma]_img_K_stripe_output_vs_robot_poses": {
+            "windows": 8,
+            "scale_median": 0.831,
+            "scale_p10_p90": [
+              0.681,
+              0.96
+            ],
+            "pos_rms_m_median": 0.046,
+            "rot_resid_median_deg": 2.04
+          },
+          "MA[ma]_img_K_pose_stripe_output_vs_robot_poses": {
+            "windows": 8,
+            "scale_median": 0.955,
+            "scale_p10_p90": [
+              0.947,
+              0.964
+            ],
+            "pos_rms_m_median": 0.005,
+            "rot_resid_median_deg": 0.2
+          },
+          "MA[ma_apache]_img_output_vs_robot_poses": {
+            "windows": 8,
+            "scale_median": 0.416,
+            "scale_p10_p90": [
+              0.088,
+              0.592
+            ],
+            "pos_rms_m_median": 0.094,
+            "rot_resid_median_deg": 2.58
+          },
+          "MA[ma_apache]_img_K_output_vs_robot_poses": {
+            "windows": 8,
+            "scale_median": 0.453,
+            "scale_p10_p90": [
+              0.14,
+              0.595
+            ],
+            "pos_rms_m_median": 0.088,
+            "rot_resid_median_deg": 2.18
+          },
+          "MA[ma_apache]_img_K_pose_output_vs_robot_poses": {
+            "windows": 8,
+            "scale_median": 0.965,
+            "scale_p10_p90": [
+              0.907,
+              1.17
+            ],
+            "pos_rms_m_median": 0.014,
+            "rot_resid_median_deg": 0.28
+          },
+          "MA[ma_apache]_img_K_stripe_output_vs_robot_poses": {
+            "windows": 8,
+            "scale_median": 0.462,
+            "scale_p10_p90": [
+              0.193,
+              0.792
+            ],
+            "pos_rms_m_median": 0.092,
+            "rot_resid_median_deg": 1.98
+          },
+          "MA[ma_apache]_img_K_pose_stripe_output_vs_robot_poses": {
+            "windows": 8,
+            "scale_median": 0.976,
+            "scale_p10_p90": [
+              0.966,
+              0.994
+            ],
+            "pos_rms_m_median": 0.005,
+            "rot_resid_median_deg": 0.23
+          }
+        },
+        "points": {
+          "A_pose_scale": 1933083,
+          "DA_affine_per_image": 1458768,
+          "MA[ma]_img": 632845,
+          "MA[ma]_img_K": 969543,
+          "MA[ma]_img_K_pose": 1168816,
+          "MA[ma]_img_K_stripe": 660164,
+          "MA[ma]_img_K_pose_stripe": 1210655,
+          "MA[ma_apache]_img": 0,
+          "MA[ma_apache]_img_K": 330260,
+          "MA[ma_apache]_img_K_pose": 1471371,
+          "MA[ma_apache]_img_K_stripe": 0,
+          "MA[ma_apache]_img_K_pose_stripe": 1443316
+        },
+        "variants": {
+          "A_pose_scale": {
+            "frames": 169,
+            "coverage_of_odd_sector_beams_within_3m": 0.413,
+            "hit_5": 0.754,
+            "hit_10": 0.898,
+            "hit_20": 0.955,
+            "median_ratio_cloud_over_lidar": 1.01,
+            "abs_err_cm_50_75_90": [
+              3.5,
+              8.5,
+              19.7
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 572,
+                "median_ratio": 1.005,
+                "hit_10": 0.976
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1604,
+                "median_ratio": 1.013,
+                "hit_10": 0.955
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 558,
+                "median_ratio": 1.006,
+                "hit_10": 0.882
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 1157,
+                "median_ratio": 1.006,
+                "hit_10": 0.79
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.902,
+              0.87,
+              0.931
+            ]
+          },
+          "DA_affine_per_image": {
+            "frames": 169,
+            "coverage_of_odd_sector_beams_within_3m": 0.435,
+            "hit_5": 0.694,
+            "hit_10": 0.873,
+            "hit_20": 0.945,
+            "median_ratio_cloud_over_lidar": 1.013,
+            "abs_err_cm_50_75_90": [
+              3.8,
+              11.1,
+              23.2
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 574,
+                "median_ratio": 1.004,
+                "hit_10": 0.967
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1650,
+                "median_ratio": 1.01,
+                "hit_10": 0.925
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 594,
+                "median_ratio": 1.016,
+                "hit_10": 0.833
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 1276,
+                "median_ratio": 1.027,
+                "hit_10": 0.781
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.879,
+              0.836,
+              0.916
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.0233,
+              -0.0459,
+              -0.002
+            ]
+          },
+          "MA[ma]_img": {
+            "frames": 169,
+            "coverage_of_odd_sector_beams_within_3m": 0.389,
+            "hit_5": 0.154,
+            "hit_10": 0.286,
+            "hit_20": 0.571,
+            "median_ratio_cloud_over_lidar": 0.859,
+            "abs_err_cm_50_75_90": [
+              23.3,
+              38.9,
+              92.4
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 471,
+                "median_ratio": 0.798,
+                "hit_10": 0.274
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1570,
+                "median_ratio": 0.863,
+                "hit_10": 0.272
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 567,
+                "median_ratio": 0.894,
+                "hit_10": 0.392
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 1058,
+                "median_ratio": 0.85,
+                "hit_10": 0.258
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.305,
+              0.249,
+              0.372
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.5969,
+              -0.6466,
+              -0.5438
+            ]
+          },
+          "MA[ma]_img_K": {
+            "frames": 169,
+            "coverage_of_odd_sector_beams_within_3m": 0.405,
+            "hit_5": 0.387,
+            "hit_10": 0.542,
+            "hit_20": 0.838,
+            "median_ratio_cloud_over_lidar": 1.018,
+            "abs_err_cm_50_75_90": [
+              12.9,
+              22.5,
+              47.1
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 574,
+                "median_ratio": 1.17,
+                "hit_10": 0.347
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1608,
+                "median_ratio": 1.023,
+                "hit_10": 0.609
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 573,
+                "median_ratio": 1.006,
+                "hit_10": 0.607
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 1063,
+                "median_ratio": 0.957,
+                "hit_10": 0.512
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.573,
+              0.488,
+              0.659
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.3294,
+              -0.4008,
+              -0.2576
+            ]
+          },
+          "MA[ma]_img_K_pose": {
+            "frames": 169,
+            "coverage_of_odd_sector_beams_within_3m": 0.424,
+            "hit_5": 0.2,
+            "hit_10": 0.595,
+            "hit_20": 0.858,
+            "median_ratio_cloud_over_lidar": 0.926,
+            "abs_err_cm_50_75_90": [
+              11.5,
+              19.9,
+              52.9
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 574,
+                "median_ratio": 0.912,
+                "hit_10": 0.49
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1619,
+                "median_ratio": 0.918,
+                "hit_10": 0.621
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 585,
+                "median_ratio": 0.952,
+                "hit_10": 0.709
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 1218,
+                "median_ratio": 0.933,
+                "hit_10": 0.557
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.613,
+              0.553,
+              0.678
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.2888,
+              -0.336,
+              -0.2369
+            ]
+          },
+          "MA[ma]_img_K_stripe": {
+            "frames": 169,
+            "coverage_of_odd_sector_beams_within_3m": 0.409,
+            "hit_5": 0.317,
+            "hit_10": 0.496,
+            "hit_20": 0.811,
+            "median_ratio_cloud_over_lidar": 0.938,
+            "abs_err_cm_50_75_90": [
+              15.0,
+              23.0,
+              82.1
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 463,
+                "median_ratio": 0.845,
+                "hit_10": 0.212
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1590,
+                "median_ratio": 0.946,
+                "hit_10": 0.485
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 586,
+                "median_ratio": 0.967,
+                "hit_10": 0.587
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 1211,
+                "median_ratio": 0.943,
+                "hit_10": 0.576
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.525,
+              0.425,
+              0.644
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.3773,
+              -0.4659,
+              -0.2758
+            ]
+          },
+          "MA[ma]_img_K_pose_stripe": {
+            "frames": 169,
+            "coverage_of_odd_sector_beams_within_3m": 0.434,
+            "hit_5": 0.455,
+            "hit_10": 0.735,
+            "hit_20": 0.909,
+            "median_ratio_cloud_over_lidar": 0.966,
+            "abs_err_cm_50_75_90": [
+              7.9,
+              15.2,
+              33.3
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 574,
+                "median_ratio": 0.921,
+                "hit_10": 0.615
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1650,
+                "median_ratio": 0.966,
+                "hit_10": 0.796
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 594,
+                "median_ratio": 0.983,
+                "hit_10": 0.81
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 1271,
+                "median_ratio": 0.98,
+                "hit_10": 0.674
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.753,
+              0.699,
+              0.809
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.1496,
+              -0.1937,
+              -0.1045
+            ]
+          },
+          "MA[ma_apache]_img_K": {
+            "frames": 169,
+            "coverage_of_odd_sector_beams_within_3m": 0.278,
+            "hit_5": 0.064,
+            "hit_10": 0.204,
+            "hit_20": 0.838,
+            "median_ratio_cloud_over_lidar": 0.862,
+            "abs_err_cm_50_75_90": [
+              16.8,
+              25.4,
+              54.0
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 406,
+                "median_ratio": 0.844,
+                "hit_10": 0.01
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1221,
+                "median_ratio": 0.868,
+                "hit_10": 0.186
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 395,
+                "median_ratio": 0.868,
+                "hit_10": 0.327
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 601,
+                "median_ratio": 0.861,
+                "hit_10": 0.293
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.228,
+              0.175,
+              0.295
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.6738,
+              -0.7378,
+              -0.6034
+            ]
+          },
+          "MA[ma_apache]_img_K_pose": {
+            "frames": 169,
+            "coverage_of_odd_sector_beams_within_3m": 0.437,
+            "hit_5": 0.074,
+            "hit_10": 0.252,
+            "hit_20": 0.464,
+            "median_ratio_cloud_over_lidar": 0.854,
+            "abs_err_cm_50_75_90": [
+              27.0,
+              58.4,
+              114.2
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 579,
+                "median_ratio": 0.845,
+                "hit_10": 0.05
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1650,
+                "median_ratio": 0.879,
+                "hit_10": 0.309
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 594,
+                "median_ratio": 0.906,
+                "hit_10": 0.386
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 1290,
+                "median_ratio": 0.759,
+                "hit_10": 0.209
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.275,
+              0.215,
+              0.345
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.6272,
+              -0.6799,
+              -0.5685
+            ]
+          },
+          "MA[ma_apache]_img_K_pose_stripe": {
+            "frames": 169,
+            "coverage_of_odd_sector_beams_within_3m": 0.436,
+            "hit_5": 0.613,
+            "hit_10": 0.827,
+            "hit_20": 0.932,
+            "median_ratio_cloud_over_lidar": 1.007,
+            "abs_err_cm_50_75_90": [
+              5.5,
+              12.8,
+              29.1
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 574,
+                "median_ratio": 0.997,
+                "hit_10": 0.974
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1650,
+                "median_ratio": 1.016,
+                "hit_10": 0.873
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 594,
+                "median_ratio": 1.016,
+                "hit_10": 0.832
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 1288,
+                "median_ratio": 0.983,
+                "hit_10": 0.703
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.84,
+              0.785,
+              0.891
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.0616,
+              -0.0958,
+              -0.0286
+            ]
+          }
+        }
+      },
+      "d3p_20261125_1122": {
+        "notes": {
+          "DA_views_valid": "153/279",
+          "DA_invalid_reasons": {
+            "6 pairs": 24,
+            "5 pairs": 20,
+            "7 pairs": 20,
+            "range spread": 1,
+            "4 pairs": 18,
+            "0 pairs": 6,
+            "1 pairs": 13,
+            "2 pairs": 11,
+            "3 pairs": 9,
+            "degenerate or": 4
+          },
+          "MA[ma]_img_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.545,
+            "scale_p10_p90": [
+              0.458,
+              0.651
+            ],
+            "pos_rms_m_median": 0.055,
+            "rot_resid_median_deg": 2.73
+          },
+          "MA[ma]_img_K_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.537,
+            "scale_p10_p90": [
+              0.437,
+              0.607
+            ],
+            "pos_rms_m_median": 0.036,
+            "rot_resid_median_deg": 1.38
+          },
+          "MA[ma]_img_K_pose_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.951,
+            "scale_p10_p90": [
+              0.841,
+              1.145
+            ],
+            "pos_rms_m_median": 0.014,
+            "rot_resid_median_deg": 0.22
+          },
+          "MA[ma]_img_K_stripe_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.794,
+            "scale_p10_p90": [
+              0.7,
+              0.853
+            ],
+            "pos_rms_m_median": 0.042,
+            "rot_resid_median_deg": 1.34
+          },
+          "MA[ma]_img_K_pose_stripe_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.967,
+            "scale_p10_p90": [
+              0.952,
+              0.987
+            ],
+            "pos_rms_m_median": 0.007,
+            "rot_resid_median_deg": 0.23
+          },
+          "MA[ma_apache]_img_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.648,
+            "scale_p10_p90": [
+              0.323,
+              0.718
+            ],
+            "pos_rms_m_median": 0.115,
+            "rot_resid_median_deg": 2.59
+          },
+          "MA[ma_apache]_img_K_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.699,
+            "scale_p10_p90": [
+              0.409,
+              0.944
+            ],
+            "pos_rms_m_median": 0.093,
+            "rot_resid_median_deg": 2.5
+          },
+          "MA[ma_apache]_img_K_pose_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.936,
+            "scale_p10_p90": [
+              0.896,
+              1.021
+            ],
+            "pos_rms_m_median": 0.015,
+            "rot_resid_median_deg": 0.28
+          },
+          "MA[ma_apache]_img_K_stripe_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.652,
+            "scale_p10_p90": [
+              0.514,
+              0.845
+            ],
+            "pos_rms_m_median": 0.099,
+            "rot_resid_median_deg": 2.78
+          },
+          "MA[ma_apache]_img_K_pose_stripe_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.988,
+            "scale_p10_p90": [
+              0.953,
+              0.997
+            ],
+            "pos_rms_m_median": 0.007,
+            "rot_resid_median_deg": 0.23
+          }
+        },
+        "points": {
+          "A_pose_scale": 3095575,
+          "DA_affine_per_image": 1989499,
+          "MA[ma]_img": 1125870,
+          "MA[ma]_img_K": 1885475,
+          "MA[ma]_img_K_pose": 1961653,
+          "MA[ma]_img_K_stripe": 1958797,
+          "MA[ma]_img_K_pose_stripe": 2065221,
+          "MA[ma_apache]_img": 301395,
+          "MA[ma_apache]_img_K": 655084,
+          "MA[ma_apache]_img_K_pose": 2123458,
+          "MA[ma_apache]_img_K_stripe": 615417,
+          "MA[ma_apache]_img_K_pose_stripe": 2148216
+        },
+        "variants": {
+          "A_pose_scale": {
+            "frames": 279,
+            "coverage_of_odd_sector_beams_within_3m": 0.931,
+            "hit_5": 0.479,
+            "hit_10": 0.704,
+            "hit_20": 0.807,
+            "median_ratio_cloud_over_lidar": 1.01,
+            "abs_err_cm_50_75_90": [
+              10.8,
+              24.3,
+              89.4
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 538,
+                "median_ratio": 1.104,
+                "hit_10": 0.455
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1379,
+                "median_ratio": 1.034,
+                "hit_10": 0.727
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 2529,
+                "median_ratio": 1.022,
+                "hit_10": 0.737
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 6673,
+                "median_ratio": 0.997,
+                "hit_10": 0.707
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.702,
+              0.66,
+              0.741
+            ]
+          },
+          "DA_affine_per_image": {
+            "frames": 279,
+            "coverage_of_odd_sector_beams_within_3m": 0.904,
+            "hit_5": 0.525,
+            "hit_10": 0.684,
+            "hit_20": 0.8,
+            "median_ratio_cloud_over_lidar": 1.008,
+            "abs_err_cm_50_75_90": [
+              9.4,
+              27.7,
+              86.9
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 501,
+                "median_ratio": 1.516,
+                "hit_10": 0.216
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1321,
+                "median_ratio": 1.054,
+                "hit_10": 0.542
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 2421,
+                "median_ratio": 1.031,
+                "hit_10": 0.643
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 6547,
+                "median_ratio": 0.997,
+                "hit_10": 0.764
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.684,
+              0.658,
+              0.707
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.0177,
+              -0.0481,
+              0.0149
+            ]
+          },
+          "MA[ma]_img": {
+            "frames": 279,
+            "coverage_of_odd_sector_beams_within_3m": 0.902,
+            "hit_5": 0.227,
+            "hit_10": 0.448,
+            "hit_20": 0.725,
+            "median_ratio_cloud_over_lidar": 0.913,
+            "abs_err_cm_50_75_90": [
+              22.9,
+              46.6,
+              87.6
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 533,
+                "median_ratio": 1.015,
+                "hit_10": 0.51
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1375,
+                "median_ratio": 0.928,
+                "hit_10": 0.424
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 2443,
+                "median_ratio": 0.94,
+                "hit_10": 0.465
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 6422,
+                "median_ratio": 0.898,
+                "hit_10": 0.442
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.449,
+              0.409,
+              0.489
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.2524,
+              -0.319,
+              -0.1843
+            ]
+          },
+          "MA[ma]_img_K": {
+            "frames": 279,
+            "coverage_of_odd_sector_beams_within_3m": 0.968,
+            "hit_5": 0.356,
+            "hit_10": 0.627,
+            "hit_20": 0.823,
+            "median_ratio_cloud_over_lidar": 0.963,
+            "abs_err_cm_50_75_90": [
+              14.8,
+              34.4,
+              75.7
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 540,
+                "median_ratio": 1.138,
+                "hit_10": 0.359
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1405,
+                "median_ratio": 1.01,
+                "hit_10": 0.626
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 2576,
+                "median_ratio": 0.989,
+                "hit_10": 0.687
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 7033,
+                "median_ratio": 0.941,
+                "hit_10": 0.625
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.624,
+              0.582,
+              0.667
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.0774,
+              -0.1001,
+              -0.0552
+            ]
+          },
+          "MA[ma]_img_K_pose": {
+            "frames": 279,
+            "coverage_of_odd_sector_beams_within_3m": 0.967,
+            "hit_5": 0.234,
+            "hit_10": 0.406,
+            "hit_20": 0.614,
+            "median_ratio_cloud_over_lidar": 0.918,
+            "abs_err_cm_50_75_90": [
+              29.9,
+              60.9,
+              94.8
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 535,
+                "median_ratio": 1.111,
+                "hit_10": 0.295
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1388,
+                "median_ratio": 0.985,
+                "hit_10": 0.39
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 2571,
+                "median_ratio": 0.974,
+                "hit_10": 0.484
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 7052,
+                "median_ratio": 0.867,
+                "hit_10": 0.39
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.407,
+              0.375,
+              0.438
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.2948,
+              -0.3234,
+              -0.2638
+            ]
+          },
+          "MA[ma]_img_K_stripe": {
+            "frames": 279,
+            "coverage_of_odd_sector_beams_within_3m": 0.996,
+            "hit_5": 0.215,
+            "hit_10": 0.366,
+            "hit_20": 0.677,
+            "median_ratio_cloud_over_lidar": 0.897,
+            "abs_err_cm_50_75_90": [
+              30.5,
+              49.5,
+              79.2
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 547,
+                "median_ratio": 1.136,
+                "hit_10": 0.43
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1446,
+                "median_ratio": 1.006,
+                "hit_10": 0.405
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 2638,
+                "median_ratio": 0.947,
+                "hit_10": 0.463
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 7261,
+                "median_ratio": 0.865,
+                "hit_10": 0.319
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.366,
+              0.338,
+              0.395
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.3359,
+              -0.3844,
+              -0.2849
+            ]
+          },
+          "MA[ma]_img_K_pose_stripe": {
+            "frames": 279,
+            "coverage_of_odd_sector_beams_within_3m": 0.999,
+            "hit_5": 0.405,
+            "hit_10": 0.604,
+            "hit_20": 0.799,
+            "median_ratio_cloud_over_lidar": 0.975,
+            "abs_err_cm_50_75_90": [
+              13.5,
+              36.6,
+              79.9
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 547,
+                "median_ratio": 1.12,
+                "hit_10": 0.32
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1446,
+                "median_ratio": 1.013,
+                "hit_10": 0.601
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 2644,
+                "median_ratio": 0.993,
+                "hit_10": 0.628
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 7289,
+                "median_ratio": 0.954,
+                "hit_10": 0.617
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.604,
+              0.57,
+              0.642
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.0975,
+              -0.1225,
+              -0.0708
+            ]
+          },
+          "MA[ma_apache]_img": {
+            "frames": 279,
+            "coverage_of_odd_sector_beams_within_3m": 0.398,
+            "hit_5": 0.147,
+            "hit_10": 0.383,
+            "hit_20": 0.758,
+            "median_ratio_cloud_over_lidar": 0.93,
+            "abs_err_cm_50_75_90": [
+              24.2,
+              34.2,
+              66.4
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 130,
+                "median_ratio": 1.447,
+                "hit_10": 0.0
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 661,
+                "median_ratio": 1.083,
+                "hit_10": 0.11
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 1254,
+                "median_ratio": 0.988,
+                "hit_10": 0.352
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 2707,
+                "median_ratio": 0.909,
+                "hit_10": 0.482
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.395,
+              0.34,
+              0.454
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.3064,
+              -0.376,
+              -0.2354
+            ]
+          },
+          "MA[ma_apache]_img_K": {
+            "frames": 279,
+            "coverage_of_odd_sector_beams_within_3m": 0.577,
+            "hit_5": 0.111,
+            "hit_10": 0.329,
+            "hit_20": 0.586,
+            "median_ratio_cloud_over_lidar": 0.917,
+            "abs_err_cm_50_75_90": [
+              28.6,
+              61.6,
+              93.2
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 137,
+                "median_ratio": 1.487,
+                "hit_10": 0.015
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 819,
+                "median_ratio": 1.061,
+                "hit_10": 0.139
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 1757,
+                "median_ratio": 1.008,
+                "hit_10": 0.303
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 4176,
+                "median_ratio": 0.895,
+                "hit_10": 0.388
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.329,
+              0.301,
+              0.36
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.3724,
+              -0.4147,
+              -0.3304
+            ]
+          },
+          "MA[ma_apache]_img_K_pose": {
+            "frames": 279,
+            "coverage_of_odd_sector_beams_within_3m": 0.999,
+            "hit_5": 0.089,
+            "hit_10": 0.201,
+            "hit_20": 0.507,
+            "median_ratio_cloud_over_lidar": 0.855,
+            "abs_err_cm_50_75_90": [
+              41.7,
+              68.9,
+              105.1
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 547,
+                "median_ratio": 1.13,
+                "hit_10": 0.241
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1446,
+                "median_ratio": 0.922,
+                "hit_10": 0.226
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 2645,
+                "median_ratio": 0.879,
+                "hit_10": 0.219
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 7294,
+                "median_ratio": 0.828,
+                "hit_10": 0.186
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.202,
+              0.183,
+              0.22
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.4999,
+              -0.5328,
+              -0.4636
+            ]
+          },
+          "MA[ma_apache]_img_K_stripe": {
+            "frames": 279,
+            "coverage_of_odd_sector_beams_within_3m": 0.306,
+            "hit_5": 0.01,
+            "hit_10": 0.013,
+            "hit_20": 0.042,
+            "median_ratio_cloud_over_lidar": 0.65,
+            "abs_err_cm_50_75_90": [
+              76.2,
+              100.1,
+              121.0
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 3,
+                "median_ratio": null,
+                "hit_10": null
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 373,
+                "median_ratio": 0.546,
+                "hit_10": 0.0
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 728,
+                "median_ratio": 0.596,
+                "hit_10": 0.011
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 2552,
+                "median_ratio": 0.671,
+                "hit_10": 0.016
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.016,
+              0.008,
+              0.025
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.7279,
+              -0.7557,
+              -0.6953
+            ]
+          },
+          "MA[ma_apache]_img_K_pose_stripe": {
+            "frames": 279,
+            "coverage_of_odd_sector_beams_within_3m": 0.999,
+            "hit_5": 0.346,
+            "hit_10": 0.556,
+            "hit_20": 0.762,
+            "median_ratio_cloud_over_lidar": 1.012,
+            "abs_err_cm_50_75_90": [
+              17.4,
+              38.7,
+              83.4
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 547,
+                "median_ratio": 1.452,
+                "hit_10": 0.029
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1446,
+                "median_ratio": 1.125,
+                "hit_10": 0.42
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 2642,
+                "median_ratio": 1.072,
+                "hit_10": 0.503
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 7289,
+                "median_ratio": 0.981,
+                "hit_10": 0.642
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.556,
+              0.511,
+              0.6
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.1453,
+              -0.1694,
+              -0.122
+            ]
+          }
+        }
+      },
+      "d3p_20261125_1124": {
+        "notes": {
+          "DA_views_valid": "137/273",
+          "DA_invalid_reasons": {
+            "2 pairs": 17,
+            "7 pairs": 14,
+            "6 pairs": 25,
+            "3 pairs": 25,
+            "4 pairs": 22,
+            "5 pairs": 17,
+            "0 pairs": 2,
+            "1 pairs": 6,
+            "range spread": 7,
+            "degenerate or": 1
+          },
+          "MA[ma]_img_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.613,
+            "scale_p10_p90": [
+              0.437,
+              0.781
+            ],
+            "pos_rms_m_median": 0.038,
+            "rot_resid_median_deg": 2.73
+          },
+          "MA[ma]_img_K_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.557,
+            "scale_p10_p90": [
+              0.468,
+              0.696
+            ],
+            "pos_rms_m_median": 0.026,
+            "rot_resid_median_deg": 1.64
+          },
+          "MA[ma]_img_K_pose_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.99,
+            "scale_p10_p90": [
+              0.89,
+              1.076
+            ],
+            "pos_rms_m_median": 0.01,
+            "rot_resid_median_deg": 0.21
+          },
+          "MA[ma]_img_K_stripe_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.743,
+            "scale_p10_p90": [
+              0.658,
+              0.963
+            ],
+            "pos_rms_m_median": 0.028,
+            "rot_resid_median_deg": 1.68
+          },
+          "MA[ma]_img_K_pose_stripe_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.97,
+            "scale_p10_p90": [
+              0.945,
+              0.997
+            ],
+            "pos_rms_m_median": 0.007,
+            "rot_resid_median_deg": 0.23
+          },
+          "MA[ma_apache]_img_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.81,
+            "scale_p10_p90": [
+              0.306,
+              0.989
+            ],
+            "pos_rms_m_median": 0.084,
+            "rot_resid_median_deg": 2.63
+          },
+          "MA[ma_apache]_img_K_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.866,
+            "scale_p10_p90": [
+              0.337,
+              1.009
+            ],
+            "pos_rms_m_median": 0.08,
+            "rot_resid_median_deg": 2.53
+          },
+          "MA[ma_apache]_img_K_pose_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.935,
+            "scale_p10_p90": [
+              0.862,
+              0.997
+            ],
+            "pos_rms_m_median": 0.011,
+            "rot_resid_median_deg": 0.27
+          },
+          "MA[ma_apache]_img_K_stripe_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.707,
+            "scale_p10_p90": [
+              0.408,
+              0.799
+            ],
+            "pos_rms_m_median": 0.089,
+            "rot_resid_median_deg": 2.47
+          },
+          "MA[ma_apache]_img_K_pose_stripe_output_vs_robot_poses": {
+            "windows": 12,
+            "scale_median": 0.97,
+            "scale_p10_p90": [
+              0.947,
+              0.994
+            ],
+            "pos_rms_m_median": 0.005,
+            "rot_resid_median_deg": 0.29
+          }
+        },
+        "points": {
+          "A_pose_scale": 3055288,
+          "DA_affine_per_image": 1725074,
+          "MA[ma]_img": 1854301,
+          "MA[ma]_img_K": 1887345,
+          "MA[ma]_img_K_pose": 1825270,
+          "MA[ma]_img_K_stripe": 2010201,
+          "MA[ma]_img_K_pose_stripe": 1957909,
+          "MA[ma_apache]_img": 949643,
+          "MA[ma_apache]_img_K": 931078,
+          "MA[ma_apache]_img_K_pose": 2247406,
+          "MA[ma_apache]_img_K_stripe": 947769,
+          "MA[ma_apache]_img_K_pose_stripe": 2058018
+        },
+        "variants": {
+          "A_pose_scale": {
+            "frames": 273,
+            "coverage_of_odd_sector_beams_within_3m": 0.764,
+            "hit_5": 0.513,
+            "hit_10": 0.668,
+            "hit_20": 0.822,
+            "median_ratio_cloud_over_lidar": 0.986,
+            "abs_err_cm_50_75_90": [
+              6.3,
+              13.3,
+              80.6
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 2427,
+                "median_ratio": 1.129,
+                "hit_10": 0.285
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 2816,
+                "median_ratio": 0.966,
+                "hit_10": 0.781
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 1303,
+                "median_ratio": 0.983,
+                "hit_10": 0.845
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 3527,
+                "median_ratio": 0.978,
+                "hit_10": 0.775
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.648,
+              0.589,
+              0.701
+            ]
+          },
+          "DA_affine_per_image": {
+            "frames": 273,
+            "coverage_of_odd_sector_beams_within_3m": 0.786,
+            "hit_5": 0.631,
+            "hit_10": 0.758,
+            "hit_20": 0.831,
+            "median_ratio_cloud_over_lidar": 1.004,
+            "abs_err_cm_50_75_90": [
+              4.0,
+              12.8,
+              99.6
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 2517,
+                "median_ratio": 1.042,
+                "hit_10": 0.601
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 2829,
+                "median_ratio": 1.004,
+                "hit_10": 0.78
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 1323,
+                "median_ratio": 1.015,
+                "hit_10": 0.762
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 3687,
+                "median_ratio": 0.994,
+                "hit_10": 0.848
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.705,
+              0.636,
+              0.764
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              0.0568,
+              0.0201,
+              0.0968
+            ]
+          },
+          "MA[ma]_img": {
+            "frames": 273,
+            "coverage_of_odd_sector_beams_within_3m": 0.833,
+            "hit_5": 0.142,
+            "hit_10": 0.295,
+            "hit_20": 0.504,
+            "median_ratio_cloud_over_lidar": 0.959,
+            "abs_err_cm_50_75_90": [
+              26.9,
+              44.6,
+              113.6
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 2649,
+                "median_ratio": 1.289,
+                "hit_10": 0.068
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 2904,
+                "median_ratio": 0.904,
+                "hit_10": 0.209
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 1332,
+                "median_ratio": 0.938,
+                "hit_10": 0.357
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 4099,
+                "median_ratio": 0.91,
+                "hit_10": 0.483
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.301,
+              0.269,
+              0.332
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.347,
+              -0.3905,
+              -0.3012
+            ]
+          },
+          "MA[ma]_img_K": {
+            "frames": 273,
+            "coverage_of_odd_sector_beams_within_3m": 0.786,
+            "hit_5": 0.189,
+            "hit_10": 0.432,
+            "hit_20": 0.797,
+            "median_ratio_cloud_over_lidar": 0.948,
+            "abs_err_cm_50_75_90": [
+              18.0,
+              30.1,
+              71.6
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 2460,
+                "median_ratio": 1.109,
+                "hit_10": 0.391
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 2832,
+                "median_ratio": 0.916,
+                "hit_10": 0.343
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 1316,
+                "median_ratio": 0.942,
+                "hit_10": 0.541
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 3757,
+                "median_ratio": 0.904,
+                "hit_10": 0.487
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.418,
+              0.374,
+              0.455
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.2306,
+              -0.2576,
+              -0.2035
+            ]
+          },
+          "MA[ma]_img_K_pose": {
+            "frames": 273,
+            "coverage_of_odd_sector_beams_within_3m": 0.783,
+            "hit_5": 0.366,
+            "hit_10": 0.578,
+            "hit_20": 0.787,
+            "median_ratio_cloud_over_lidar": 0.949,
+            "abs_err_cm_50_75_90": [
+              15.1,
+              27.1,
+              78.8
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 2402,
+                "median_ratio": 0.998,
+                "hit_10": 0.678
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 2819,
+                "median_ratio": 0.943,
+                "hit_10": 0.437
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 1311,
+                "median_ratio": 0.905,
+                "hit_10": 0.474
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 3794,
+                "median_ratio": 0.933,
+                "hit_10": 0.655
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.558,
+              0.522,
+              0.59
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.0902,
+              -0.1261,
+              -0.0496
+            ]
+          },
+          "MA[ma]_img_K_stripe": {
+            "frames": 273,
+            "coverage_of_odd_sector_beams_within_3m": 0.795,
+            "hit_5": 0.187,
+            "hit_10": 0.347,
+            "hit_20": 0.539,
+            "median_ratio_cloud_over_lidar": 0.92,
+            "abs_err_cm_50_75_90": [
+              27.8,
+              57.3,
+              87.8
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 2578,
+                "median_ratio": 1.066,
+                "hit_10": 0.548
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 2863,
+                "median_ratio": 0.858,
+                "hit_10": 0.217
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 1330,
+                "median_ratio": 0.919,
+                "hit_10": 0.397
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 3709,
+                "median_ratio": 0.791,
+                "hit_10": 0.29
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.3,
+              0.253,
+              0.346
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.3479,
+              -0.4017,
+              -0.2924
+            ]
+          },
+          "MA[ma]_img_K_pose_stripe": {
+            "frames": 273,
+            "coverage_of_odd_sector_beams_within_3m": 0.794,
+            "hit_5": 0.383,
+            "hit_10": 0.613,
+            "hit_20": 0.803,
+            "median_ratio_cloud_over_lidar": 0.964,
+            "abs_err_cm_50_75_90": [
+              13.8,
+              24.4,
+              81.2
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 2521,
+                "median_ratio": 1.016,
+                "hit_10": 0.632
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 2843,
+                "median_ratio": 0.932,
+                "hit_10": 0.421
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 1323,
+                "median_ratio": 0.937,
+                "hit_10": 0.552
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 3777,
+                "median_ratio": 0.95,
+                "hit_10": 0.767
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.588,
+              0.542,
+              0.628
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.0599,
+              -0.0963,
+              -0.0201
+            ]
+          },
+          "MA[ma_apache]_img": {
+            "frames": 273,
+            "coverage_of_odd_sector_beams_within_3m": 0.343,
+            "hit_5": 0.038,
+            "hit_10": 0.079,
+            "hit_20": 0.38,
+            "median_ratio_cloud_over_lidar": 0.792,
+            "abs_err_cm_50_75_90": [
+              42.3,
+              59.4,
+              90.4
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 90,
+                "median_ratio": 0.932,
+                "hit_10": 0.067
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1274,
+                "median_ratio": 0.704,
+                "hit_10": 0.074
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 644,
+                "median_ratio": 0.797,
+                "hit_10": 0.132
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 2514,
+                "median_ratio": 0.804,
+                "hit_10": 0.069
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.077,
+              0.065,
+              0.09
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.5712,
+              -0.627,
+              -0.5099
+            ]
+          },
+          "MA[ma_apache]_img_K": {
+            "frames": 273,
+            "coverage_of_odd_sector_beams_within_3m": 0.316,
+            "hit_5": 0.068,
+            "hit_10": 0.147,
+            "hit_20": 0.624,
+            "median_ratio_cloud_over_lidar": 0.83,
+            "abs_err_cm_50_75_90": [
+              31.2,
+              50.6,
+              79.1
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 78,
+                "median_ratio": 0.896,
+                "hit_10": 0.256
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1219,
+                "median_ratio": 0.791,
+                "hit_10": 0.144
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 554,
+                "median_ratio": 0.868,
+                "hit_10": 0.242
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 2317,
+                "median_ratio": 0.836,
+                "hit_10": 0.123
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.154,
+              0.12,
+              0.193
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.4938,
+              -0.5639,
+              -0.4118
+            ]
+          },
+          "MA[ma_apache]_img_K_pose": {
+            "frames": 273,
+            "coverage_of_odd_sector_beams_within_3m": 0.843,
+            "hit_5": 0.126,
+            "hit_10": 0.245,
+            "hit_20": 0.486,
+            "median_ratio_cloud_over_lidar": 0.84,
+            "abs_err_cm_50_75_90": [
+              30.3,
+              62.9,
+              140.7
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 2812,
+                "median_ratio": 0.877,
+                "hit_10": 0.235
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 2978,
+                "median_ratio": 0.814,
+                "hit_10": 0.142
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 1468,
+                "median_ratio": 0.817,
+                "hit_10": 0.159
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 3856,
+                "median_ratio": 0.858,
+                "hit_10": 0.364
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.255,
+              0.221,
+              0.291
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.3927,
+              -0.4511,
+              -0.3255
+            ]
+          },
+          "MA[ma_apache]_img_K_stripe": {
+            "frames": 273,
+            "coverage_of_odd_sector_beams_within_3m": 0.444,
+            "hit_5": 0.028,
+            "hit_10": 0.06,
+            "hit_20": 0.144,
+            "median_ratio_cloud_over_lidar": 0.699,
+            "abs_err_cm_50_75_90": [
+              66.5,
+              86.3,
+              159.4
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 304,
+                "median_ratio": 0.396,
+                "hit_10": 0.003
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 1511,
+                "median_ratio": 0.585,
+                "hit_10": 0.064
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 928,
+                "median_ratio": 0.659,
+                "hit_10": 0.12
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 3102,
+                "median_ratio": 0.737,
+                "hit_10": 0.046
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.058,
+              0.049,
+              0.069
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.5899,
+              -0.6459,
+              -0.5293
+            ]
+          },
+          "MA[ma_apache]_img_K_pose_stripe": {
+            "frames": 273,
+            "coverage_of_odd_sector_beams_within_3m": 0.892,
+            "hit_5": 0.369,
+            "hit_10": 0.587,
+            "hit_20": 0.688,
+            "median_ratio_cloud_over_lidar": 1.006,
+            "abs_err_cm_50_75_90": [
+              12.1,
+              27.7,
+              115.6
+            ],
+            "by_range": [
+              {
+                "range_m": "0.25-1.0",
+                "n": 3058,
+                "median_ratio": 1.314,
+                "hit_10": 0.183
+              },
+              {
+                "range_m": "1.0-1.5",
+                "n": 3115,
+                "median_ratio": 0.989,
+                "hit_10": 0.664
+              },
+              {
+                "range_m": "1.5-2.0",
+                "n": 1473,
+                "median_ratio": 0.999,
+                "hit_10": 0.675
+              },
+              {
+                "range_m": "2.0-3.0",
+                "n": 4106,
+                "median_ratio": 0.968,
+                "hit_10": 0.797
+              }
+            ],
+            "hit_10_per_frame_mean_ci95": [
+              0.574,
+              0.523,
+              0.619
+            ],
+            "hit_10_per_frame_diff_vs_A": [
+              -0.0741,
+              -0.0934,
+              -0.0526
+            ]
+          }
+        }
+      }
+    }
+  }
+}
