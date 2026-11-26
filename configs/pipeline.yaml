@@ -57,3 +57,12 @@ evaluation:           # C3
   tolerance: 0.20         # +-20 % agreement band
   floor_tol_m: 0.03       # a point lower than the floor by more than this counts as under the floor
   bootstrap_n: 1000       # resamples for the confidence intervals
+
+selector:                # C11 (tau from the C9 disagreement histogram: 28 of 30 windows within 8 %, 2 at 10-11 %; hysteresis and floors in DECISIONS.md)
+  tau_rel: 0.10             # |s_B / s_A - 1| above this = the two scales disagree
+  hysteresis_rel: 0.02      # Schmitt trigger: disagree from tau + h, back to agree below tau - h, in between the previous state holds
+  floor_a_rel: 0.023        # systematic floor added in quadrature to the fit error of s_A (observed A-B scatter 3.3 % = sqrt(2) * 2.3 %)
+  floor_b_rel: 0.023        # same for s_B (the bootstrap error covers noise only)
+  disagree_choice: A        # which scale wins on disagreement: A (plan: robot moved, no slip signal exists) or B
+  max_held: 2               # consecutive windows without any valid scale that may reuse the previous one; the next is dropped
+  held_sigma_add_rel: 0.10  # relative uncertainty added (in quadrature) per held window
