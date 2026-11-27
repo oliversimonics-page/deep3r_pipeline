@@ -1,6 +1,7 @@
 """Interactive viewer (one self-contained HTML per recording) of the FUSED map-frame cloud of the v1 chain (C7): image colours, height, owning window, time;
 optional overlays: the robot path and the LiDAR scan points (slam_toolbox poses). Voxel-downsampled to <= MAX_POINTS points.
-usage: c07_viewer.py <c05_dir> <windows_dir> <recordings_dir> <slam_dir> <out_dir> [name ...]"""
+usage: c07_viewer.py <c05_dir> <windows_dir> <recordings_dir> <slam_dir> <out_dir> [--chain v1|v5] [name ...]
+--chain v5: the latest chain (C11 scale selector + C12/C13 pose graph with the slice factor, production mode, all frames used); default v1 (C7)."""
 import base64
 import json
 import sys
@@ -14,12 +15,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from d3p.c01_contract.extract import extract_recording  # noqa: E402
 from d3p.c07_placement.chain import build_recording_cloud  # noqa: E402
+from d3p.c13_posegraph import build_v5_cloud  # noqa: E402
 from d3p.common.config import load_config  # noqa: E402
 
 MAX_POINTS = 700_000
 cfg = load_config(ROOT / "configs" / "pipeline.yaml")
-c05, wdir, rdir, sdir, out = (Path(a) for a in sys.argv[1:6])
-names = sys.argv[6:] or sorted(p.name for p in wdir.iterdir() if p.is_dir())
+args = sys.argv[1:]
+chain = "v1"
+if "--chain" in args:
+    k = args.index("--chain")
+    chain = args[k + 1]
+    del args[k:k + 2]
+c05, wdir, rdir, sdir, out = (Path(a) for a in args[:5])
+names = args[5:] or sorted(p.name for p in wdir.iterdir() if p.is_dir())
 d = yaml.safe_load(open(ROOT / "datasets" / "robot_20261125_camera.yaml"))["pooled"]
 TEMPLATE = (Path(__file__).parent / "c07_viewer_template.html").read_text(encoding="utf-8")
 b64 = lambda a: base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()  # noqa: E731
@@ -42,7 +50,8 @@ def voxel_downsample(P, C, W, T, max_points):
 for name in names:
     meta = json.load(open(wdir / name / "windows.json"))
     rec = extract_recording(str(rdir / name / "bag"), "/mecanumbot/camera/image/compressed", "/mecanumbot/scan", tf_bag=str(sdir / ("slam_tf_" + name[-4:])), skip_start=1.0, skip_end=1.0)
-    built = build_recording_cloud(rec, meta["windows"], c05, name, cfg, (d["camera_delta_pitch_deg"], d["camera_delta_roll_deg"]))
+    build = build_v5_cloud if chain == "v5" else build_recording_cloud
+    built = build(rec, meta["windows"], c05, name, cfg, (d["camera_delta_pitch_deg"], d["camera_delta_roll_deg"]))
     P, F, UV, WID = built["points"], built["frame"], built["uv"], built["window"]
     H, W_ = np.load(c05 / name / "window_000.npz")["depth"].shape[1:]
     C = np.zeros((len(P), 3), np.uint8)
@@ -69,7 +78,7 @@ for name in names:
                  "centre": [float(centre[0]), float(centre[1]), float(centre[2])], "lidar_z": cfg["geometry"]["lidar_height_m"] - 0.01, "nwin": int(max(w["window"] for w in built["windows"]) + 1)}
     data = {"n": int(len(Pd)), "pos": b64(q), "col": b64(Cd), "win": b64(Wd.astype(np.uint8)), "time": b64(np.round(Td * 255).astype(np.uint8)),
             "path": b64(np.round((path - centre[:2]) * 100).astype(np.int16)), "npath": int(len(path)), "lidar": b64(np.round((lid - centre[:2]) * 100).astype(np.int16)), "nlidar": int(len(lid)), "meta": meta_info}
-    html = TEMPLATE.replace("__TITLE__", name).replace("__DATA__", json.dumps(data))
+    html = TEMPLATE.replace("(v1)", f"({chain})").replace("__TITLE__", name).replace("__DATA__", json.dumps(data))
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"{name}_felulet.html").write_text(html, encoding="utf-8")
+    (out / f"{name}_felulet{'' if chain == 'v1' else '_' + chain}.html").write_text(html, encoding="utf-8")
     print(name, f"{len(P):,} points -> {len(Pd):,} (voxel {vox * 100:.1f} cm), {len(html) / 1e6:.1f} MB", flush=True)
