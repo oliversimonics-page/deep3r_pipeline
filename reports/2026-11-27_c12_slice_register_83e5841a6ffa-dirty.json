@@ -1,0 +1,1610 @@
+{
+  "component": "c12_slice_register",
+  "time_utc": "2026-11-27T15:20:45Z",
+  "git": {
+    "commit": "83e5841a6ffa",
+    "dirty": true
+  },
+  "config_hash": "a33ba9af428ff35b",
+  "env": {
+    "python": "3.12.4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.5",
+    "yaml": "6.0.3",
+    "pytest": "9.2.0",
+    "rosbags": "?"
+  },
+  "results": {
+    "config": {
+      "selector": {
+        "tau_rel": 0.1,
+        "hysteresis_rel": 0.02,
+        "floor_a_rel": 0.023,
+        "floor_b_rel": 0.023,
+        "disagree_choice": "A",
+        "max_held": 2,
+        "held_sigma_add_rel": 0.1
+      },
+      "slice_register": {
+        "map_max_range_m": 5.0,
+        "field_res_m": 0.02,
+        "field_max_dist_m": 0.3,
+        "slab_half_m": 0.05,
+        "sigma_theta_deg": 2.0,
+        "sigma_t_m": 0.05,
+        "fit_scale": false,
+        "sigma_scale_rel": 0.03,
+        "iterations": 25,
+        "min_points": 300,
+        "min_inlier_fraction": 0.4,
+        "max_rms_m": 0.08,
+        "max_theta_deg": 5.0,
+        "max_shift_m": 0.15,
+        "max_scale_rel": 0.1
+      },
+      "stripe": {
+        "min_range_m": 0.25,
+        "max_range_m": 8.0,
+        "edge_rel_grad": 0.1,
+        "edge_dilate_px": 5,
+        "conf_quantile": 0.1,
+        "margin_px": 8,
+        "min_pairs_view": 15,
+        "min_pairs_window": 150,
+        "min_views_window": 8,
+        "mad_gate": 3.0,
+        "min_inlier_fraction": 0.5,
+        "max_se_rel": 0.05,
+        "narrow_spread": 1.3,
+        "bootstrap_n": 200
+      },
+      "block": 4
+    },
+    "recordings": {
+      "d3p_20261125_1118": {
+        "variants": {
+          "v1_A": {
+            "frames_common_with_v1": 84,
+            "extra_frames": 0,
+            "hit_5": 0.734,
+            "hit_10": 0.884,
+            "hit_20": 0.951,
+            "median_ratio": 1.009,
+            "abs_err_cm_50_75_90": [
+              3.5,
+              8.8,
+              21.1
+            ],
+            "hit_10_diff_vs_v2_selector": [
+              -0.0088,
+              -0.0177,
+              -0.0008
+            ],
+            "seams": {
+              "pairs": 5,
+              "median_rel": 0.0481,
+              "median_cm": 5.6
+            }
+          },
+          "v2_selector": {
+            "frames_common_with_v1": 84,
+            "extra_frames": 8,
+            "hit_5": 0.748,
+            "hit_10": 0.894,
+            "hit_20": 0.95,
+            "median_ratio": 1.003,
+            "abs_err_cm_50_75_90": [
+              3.2,
+              8.4,
+              20.1
+            ],
+            "hit_10_diff_vs_v1_A": [
+              0.0088,
+              0.0008,
+              0.0177
+            ],
+            "seams": {
+              "pairs": 7,
+              "median_rel": 0.0416,
+              "median_cm": 4.0
+            }
+          },
+          "v4_slice": {
+            "frames_common_with_v1": 84,
+            "extra_frames": 8,
+            "hit_5": 0.791,
+            "hit_10": 0.91,
+            "hit_20": 0.954,
+            "median_ratio": 0.999,
+            "abs_err_cm_50_75_90": [
+              2.8,
+              7.1,
+              17.4
+            ],
+            "hit_10_diff_vs_v1_A": [
+              0.0248,
+              0.0135,
+              0.0359
+            ],
+            "hit_10_diff_vs_v2_selector": [
+              0.016,
+              0.0053,
+              0.0269
+            ],
+            "seams": {
+              "pairs": 7,
+              "median_rel": 0.0427,
+              "median_cm": 3.8
+            }
+          },
+          "v4_slice_free_scale": {
+            "frames_common_with_v1": 84,
+            "extra_frames": 8,
+            "hit_5": 0.79,
+            "hit_10": 0.912,
+            "hit_20": 0.955,
+            "median_ratio": 1.0,
+            "abs_err_cm_50_75_90": [
+              2.7,
+              6.9,
+              17.4
+            ],
+            "hit_10_diff_vs_v1_A": [
+              0.0266,
+              0.0148,
+              0.0382
+            ],
+            "hit_10_diff_vs_v2_selector": [
+              0.0178,
+              0.0072,
+              0.0289
+            ],
+            "seams": {
+              "pairs": 7,
+              "median_rel": 0.0425,
+              "median_cm": 3.8
+            }
+          }
+        },
+        "selector_summary": {
+          "counts": {
+            "agree": 7,
+            "disagree": 0,
+            "only_A": 0,
+            "only_B": 1,
+            "held": 0,
+            "dropped": 0
+          },
+          "switches": 0,
+          "held_run_lengths": []
+        },
+        "windows": [
+          {
+            "window": 0,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -1.71,
+              "shift_cm": 5.1,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.8,
+                1.4
+              ],
+              "inlier_share_before_after": [
+                0.99,
+                0.99
+              ],
+              "condition": 3.0,
+              "n_points": 34006
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -1.66,
+              "shift_cm": 4.9,
+              "scale_change_pct": -1.11,
+              "rms_cm_before_after": [
+                1.8,
+                1.4
+              ],
+              "inlier_share_before_after": [
+                0.99,
+                1.0
+              ],
+              "condition": 3.0,
+              "n_points": 34006
+            }
+          },
+          {
+            "window": 1,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.26,
+              "shift_cm": 4.4,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.4,
+                0.6
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 7.0,
+              "n_points": 25795
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.26,
+              "shift_cm": 4.3,
+              "scale_change_pct": -0.54,
+              "rms_cm_before_after": [
+                1.4,
+                0.6
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 8.0,
+              "n_points": 25795
+            }
+          },
+          {
+            "window": 2,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.03,
+              "shift_cm": 3.1,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                0.8,
+                0.3
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 25.0,
+              "n_points": 51163
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.03,
+              "shift_cm": 3.0,
+              "scale_change_pct": -0.47,
+              "rms_cm_before_after": [
+                0.8,
+                0.3
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 26.0,
+              "n_points": 51163
+            }
+          },
+          {
+            "window": 3,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.0,
+              "shift_cm": 0.1,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                0.1,
+                0.1
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 25.0,
+              "n_points": 41371
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.0,
+              "shift_cm": 0.1,
+              "scale_change_pct": -0.03,
+              "rms_cm_before_after": [
+                0.1,
+                0.1
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 25.0,
+              "n_points": 41371
+            }
+          },
+          {
+            "window": 4,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.0,
+              "shift_cm": 0.0,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                0.0,
+                0.0
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 999.0,
+              "n_points": 66147
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.0,
+              "shift_cm": 0.0,
+              "scale_change_pct": -0.0,
+              "rms_cm_before_after": [
+                0.0,
+                0.0
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 998.0,
+              "n_points": 66147
+            }
+          },
+          {
+            "window": 5,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.15,
+              "shift_cm": 0.8,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                0.2,
+                0.2
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 347.0,
+              "n_points": 35814
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.15,
+              "shift_cm": 0.8,
+              "scale_change_pct": -0.04,
+              "rms_cm_before_after": [
+                0.2,
+                0.2
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 350.0,
+              "n_points": 35814
+            }
+          },
+          {
+            "window": 6,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.77,
+              "shift_cm": 0.9,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                0.6,
+                0.4
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 5.0,
+              "n_points": 46081
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.78,
+              "shift_cm": 0.9,
+              "scale_change_pct": 0.13,
+              "rms_cm_before_after": [
+                0.6,
+                0.4
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 5.0,
+              "n_points": 46081
+            }
+          },
+          {
+            "window": 7,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.68,
+              "shift_cm": 5.1,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                2.1,
+                1.7
+              ],
+              "inlier_share_before_after": [
+                0.99,
+                0.99
+              ],
+              "condition": 3.0,
+              "n_points": 19033
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.34,
+              "shift_cm": 5.5,
+              "scale_change_pct": -1.61,
+              "rms_cm_before_after": [
+                2.1,
+                1.8
+              ],
+              "inlier_share_before_after": [
+                0.99,
+                1.0
+              ],
+              "condition": 3.0,
+              "n_points": 19033
+            }
+          }
+        ]
+      },
+      "d3p_20261125_1122": {
+        "variants": {
+          "v1_A": {
+            "frames_common_with_v1": 139,
+            "extra_frames": 0,
+            "hit_5": 0.487,
+            "hit_10": 0.709,
+            "hit_20": 0.811,
+            "median_ratio": 1.011,
+            "abs_err_cm_50_75_90": [
+              10.8,
+              24.3,
+              87.3
+            ],
+            "hit_10_diff_vs_v2_selector": [
+              -0.022,
+              -0.0381,
+              -0.0099
+            ],
+            "seams": {
+              "pairs": 11,
+              "median_rel": 0.0835,
+              "median_cm": 13.9
+            }
+          },
+          "v2_selector": {
+            "frames_common_with_v1": 139,
+            "extra_frames": 0,
+            "hit_5": 0.578,
+            "hit_10": 0.729,
+            "hit_20": 0.819,
+            "median_ratio": 1.008,
+            "abs_err_cm_50_75_90": [
+              7.7,
+              22.7,
+              85.6
+            ],
+            "hit_10_diff_vs_v1_A": [
+              0.022,
+              0.0099,
+              0.0381
+            ],
+            "seams": {
+              "pairs": 11,
+              "median_rel": 0.0724,
+              "median_cm": 10.3
+            }
+          },
+          "v4_slice": {
+            "frames_common_with_v1": 139,
+            "extra_frames": 0,
+            "hit_5": 0.632,
+            "hit_10": 0.744,
+            "hit_20": 0.83,
+            "median_ratio": 1.0,
+            "abs_err_cm_50_75_90": [
+              6.2,
+              20.2,
+              84.6
+            ],
+            "hit_10_diff_vs_v1_A": [
+              0.0362,
+              0.0164,
+              0.0581
+            ],
+            "hit_10_diff_vs_v2_selector": [
+              0.0142,
+              0.003,
+              0.0248
+            ],
+            "seams": {
+              "pairs": 11,
+              "median_rel": 0.0688,
+              "median_cm": 9.4
+            }
+          },
+          "v4_slice_free_scale": {
+            "frames_common_with_v1": 139,
+            "extra_frames": 0,
+            "hit_5": 0.631,
+            "hit_10": 0.745,
+            "hit_20": 0.83,
+            "median_ratio": 1.001,
+            "abs_err_cm_50_75_90": [
+              6.0,
+              20.0,
+              83.7
+            ],
+            "hit_10_diff_vs_v1_A": [
+              0.0369,
+              0.0192,
+              0.0555
+            ],
+            "hit_10_diff_vs_v2_selector": [
+              0.0149,
+              0.0056,
+              0.0248
+            ],
+            "seams": {
+              "pairs": 11,
+              "median_rel": 0.0623,
+              "median_cm": 8.5
+            }
+          }
+        },
+        "selector_summary": {
+          "counts": {
+            "agree": 12,
+            "disagree": 0,
+            "only_A": 0,
+            "only_B": 0,
+            "held": 0,
+            "dropped": 0
+          },
+          "switches": 0,
+          "held_run_lengths": []
+        },
+        "windows": [
+          {
+            "window": 0,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.14,
+              "shift_cm": 1.7,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.1,
+                0.8
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 2.0,
+              "n_points": 10007
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.19,
+              "shift_cm": 1.6,
+              "scale_change_pct": -0.62,
+              "rms_cm_before_after": [
+                1.1,
+                0.8
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 2.0,
+              "n_points": 10007
+            }
+          },
+          {
+            "window": 1,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.48,
+              "shift_cm": 3.5,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.5,
+                0.8
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 6.0,
+              "n_points": 14285
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.42,
+              "shift_cm": 3.5,
+              "scale_change_pct": -0.63,
+              "rms_cm_before_after": [
+                1.5,
+                0.7
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 5.0,
+              "n_points": 14285
+            }
+          },
+          {
+            "window": 2,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.41,
+              "shift_cm": 1.4,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                0.8,
+                0.6
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 7.0,
+              "n_points": 17967
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.32,
+              "shift_cm": 1.4,
+              "scale_change_pct": -0.47,
+              "rms_cm_before_after": [
+                0.8,
+                0.6
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 7.0,
+              "n_points": 17967
+            }
+          },
+          {
+            "window": 3,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.14,
+              "shift_cm": 3.3,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.3,
+                1.2
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 8.0,
+              "n_points": 32706
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.07,
+              "shift_cm": 3.1,
+              "scale_change_pct": -1.04,
+              "rms_cm_before_after": [
+                1.3,
+                1.2
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 9.0,
+              "n_points": 32706
+            }
+          },
+          {
+            "window": 4,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.56,
+              "shift_cm": 7.6,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                2.3,
+                1.5
+              ],
+              "inlier_share_before_after": [
+                0.98,
+                1.0
+              ],
+              "condition": 3.0,
+              "n_points": 21244
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.49,
+              "shift_cm": 7.6,
+              "scale_change_pct": -0.75,
+              "rms_cm_before_after": [
+                2.3,
+                1.5
+              ],
+              "inlier_share_before_after": [
+                0.98,
+                1.0
+              ],
+              "condition": 3.0,
+              "n_points": 21244
+            }
+          },
+          {
+            "window": 5,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 1.47,
+              "shift_cm": 2.7,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                2.4,
+                1.7
+              ],
+              "inlier_share_before_after": [
+                0.99,
+                1.0
+              ],
+              "condition": 3.0,
+              "n_points": 10548
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 1.39,
+              "shift_cm": 2.0,
+              "scale_change_pct": 0.9,
+              "rms_cm_before_after": [
+                2.4,
+                1.7
+              ],
+              "inlier_share_before_after": [
+                0.99,
+                1.0
+              ],
+              "condition": 3.0,
+              "n_points": 10548
+            }
+          },
+          {
+            "window": 6,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.28,
+              "shift_cm": 5.8,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                2.2,
+                0.9
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 3.0,
+              "n_points": 24413
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.25,
+              "shift_cm": 5.6,
+              "scale_change_pct": -0.91,
+              "rms_cm_before_after": [
+                2.2,
+                0.9
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 3.0,
+              "n_points": 24413
+            }
+          },
+          {
+            "window": 7,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.85,
+              "shift_cm": 5.0,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.6,
+                1.0
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 6.0,
+              "n_points": 29237
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.8,
+              "shift_cm": 4.3,
+              "scale_change_pct": 1.53,
+              "rms_cm_before_after": [
+                1.6,
+                1.0
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 4.0,
+              "n_points": 29237
+            }
+          },
+          {
+            "window": 8,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.19,
+              "shift_cm": 4.7,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.8,
+                1.6
+              ],
+              "inlier_share_before_after": [
+                0.98,
+                1.0
+              ],
+              "condition": 2.0,
+              "n_points": 26802
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.07,
+              "shift_cm": 4.3,
+              "scale_change_pct": -2.54,
+              "rms_cm_before_after": [
+                1.8,
+                1.5
+              ],
+              "inlier_share_before_after": [
+                0.98,
+                1.0
+              ],
+              "condition": 2.0,
+              "n_points": 26802
+            }
+          },
+          {
+            "window": 9,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.84,
+              "shift_cm": 2.3,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.6,
+                1.2
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 7.0,
+              "n_points": 10952
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.21,
+              "shift_cm": 1.6,
+              "scale_change_pct": -1.71,
+              "rms_cm_before_after": [
+                1.6,
+                1.0
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 5.0,
+              "n_points": 10952
+            }
+          },
+          {
+            "window": 10,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.42,
+              "shift_cm": 1.0,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.5,
+                1.4
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 6.0,
+              "n_points": 4925
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.46,
+              "shift_cm": 0.9,
+              "scale_change_pct": -0.34,
+              "rms_cm_before_after": [
+                1.5,
+                1.4
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 6.0,
+              "n_points": 4925
+            }
+          },
+          {
+            "window": 11,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.78,
+              "shift_cm": 3.5,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.8,
+                1.0
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 6.0,
+              "n_points": 19317
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.67,
+              "shift_cm": 3.3,
+              "scale_change_pct": -1.13,
+              "rms_cm_before_after": [
+                1.8,
+                0.9
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 5.0,
+              "n_points": 19317
+            }
+          }
+        ]
+      },
+      "d3p_20261125_1124": {
+        "variants": {
+          "v1_A": {
+            "frames_common_with_v1": 136,
+            "extra_frames": 0,
+            "hit_5": 0.506,
+            "hit_10": 0.664,
+            "hit_20": 0.815,
+            "median_ratio": 0.986,
+            "abs_err_cm_50_75_90": [
+              6.4,
+              13.6,
+              89.7
+            ],
+            "hit_10_diff_vs_v2_selector": [
+              -0.0185,
+              -0.0299,
+              -0.0079
+            ],
+            "seams": {
+              "pairs": 9,
+              "median_rel": 0.0531,
+              "median_cm": 7.7
+            }
+          },
+          "v2_selector": {
+            "frames_common_with_v1": 136,
+            "extra_frames": 8,
+            "hit_5": 0.58,
+            "hit_10": 0.69,
+            "hit_20": 0.817,
+            "median_ratio": 1.005,
+            "abs_err_cm_50_75_90": [
+              4.8,
+              13.1,
+              108.2
+            ],
+            "hit_10_diff_vs_v1_A": [
+              0.0185,
+              0.0079,
+              0.0299
+            ],
+            "seams": {
+              "pairs": 11,
+              "median_rel": 0.0489,
+              "median_cm": 6.7
+            }
+          },
+          "v4_slice": {
+            "frames_common_with_v1": 136,
+            "extra_frames": 8,
+            "hit_5": 0.664,
+            "hit_10": 0.786,
+            "hit_20": 0.846,
+            "median_ratio": 1.004,
+            "abs_err_cm_50_75_90": [
+              3.3,
+              9.8,
+              99.5
+            ],
+            "hit_10_diff_vs_v1_A": [
+              0.0834,
+              0.0432,
+              0.1262
+            ],
+            "hit_10_diff_vs_v2_selector": [
+              0.0649,
+              0.0332,
+              0.0997
+            ],
+            "seams": {
+              "pairs": 11,
+              "median_rel": 0.0511,
+              "median_cm": 8.3
+            }
+          },
+          "v4_slice_free_scale": {
+            "frames_common_with_v1": 136,
+            "extra_frames": 8,
+            "hit_5": 0.667,
+            "hit_10": 0.789,
+            "hit_20": 0.849,
+            "median_ratio": 1.004,
+            "abs_err_cm_50_75_90": [
+              3.4,
+              9.5,
+              96.6
+            ],
+            "hit_10_diff_vs_v1_A": [
+              0.0871,
+              0.0484,
+              0.1298
+            ],
+            "hit_10_diff_vs_v2_selector": [
+              0.0686,
+              0.0374,
+              0.1028
+            ],
+            "seams": {
+              "pairs": 11,
+              "median_rel": 0.0476,
+              "median_cm": 7.9
+            }
+          }
+        },
+        "selector_summary": {
+          "counts": {
+            "agree": 11,
+            "disagree": 0,
+            "only_A": 0,
+            "only_B": 1,
+            "held": 0,
+            "dropped": 0
+          },
+          "switches": 0,
+          "held_run_lengths": []
+        },
+        "windows": [
+          {
+            "window": 0,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.04,
+              "shift_cm": 0.6,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.4,
+                1.4
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 8.0,
+              "n_points": 4823
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.04,
+              "shift_cm": 0.4,
+              "scale_change_pct": -0.89,
+              "rms_cm_before_after": [
+                1.4,
+                1.3
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 6.0,
+              "n_points": 4823
+            }
+          },
+          {
+            "window": 1,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.05,
+              "shift_cm": 1.1,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.4,
+                1.0
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 6.0,
+              "n_points": 2135
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.05,
+              "shift_cm": 1.1,
+              "scale_change_pct": 0.01,
+              "rms_cm_before_after": [
+                1.4,
+                1.0
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 6.0,
+              "n_points": 2135
+            }
+          },
+          {
+            "window": 2,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.03,
+              "shift_cm": 2.4,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.6,
+                1.0
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 14.0,
+              "n_points": 6702
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.05,
+              "shift_cm": 2.1,
+              "scale_change_pct": -0.6,
+              "rms_cm_before_after": [
+                1.6,
+                1.0
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 11.0,
+              "n_points": 6702
+            }
+          },
+          {
+            "window": 3,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.08,
+              "shift_cm": 0.6,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                0.3,
+                0.2
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 112.0,
+              "n_points": 30617
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.08,
+              "shift_cm": 0.6,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                0.3,
+                0.2
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 112.0,
+              "n_points": 30617
+            }
+          },
+          {
+            "window": 4,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.22,
+              "shift_cm": 2.1,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                0.8,
+                0.6
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 12.0,
+              "n_points": 25395
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.22,
+              "shift_cm": 1.9,
+              "scale_change_pct": -0.58,
+              "rms_cm_before_after": [
+                0.8,
+                0.6
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 10.0,
+              "n_points": 25395
+            }
+          },
+          {
+            "window": 5,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.05,
+              "shift_cm": 2.2,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                0.8,
+                0.4
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 5.0,
+              "n_points": 36881
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.05,
+              "shift_cm": 2.2,
+              "scale_change_pct": 0.07,
+              "rms_cm_before_after": [
+                0.8,
+                0.4
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 5.0,
+              "n_points": 36881
+            }
+          },
+          {
+            "window": 6,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.4,
+              "shift_cm": 5.7,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.4,
+                0.6
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 5.0,
+              "n_points": 35709
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.25,
+              "shift_cm": 5.7,
+              "scale_change_pct": -0.69,
+              "rms_cm_before_after": [
+                1.4,
+                0.6
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 5.0,
+              "n_points": 35709
+            }
+          },
+          {
+            "window": 7,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.01,
+              "shift_cm": 2.3,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                0.7,
+                0.4
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 21.0,
+              "n_points": 46107
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.02,
+              "shift_cm": 2.1,
+              "scale_change_pct": -0.44,
+              "rms_cm_before_after": [
+                0.7,
+                0.4
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 21.0,
+              "n_points": 46107
+            }
+          },
+          {
+            "window": 8,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.04,
+              "shift_cm": 0.5,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                0.3,
+                0.3
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 6.0,
+              "n_points": 40628
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.04,
+              "shift_cm": 0.5,
+              "scale_change_pct": -0.07,
+              "rms_cm_before_after": [
+                0.3,
+                0.3
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 6.0,
+              "n_points": 40628
+            }
+          },
+          {
+            "window": 9,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.91,
+              "shift_cm": 0.5,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.6,
+                1.4
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 7.0,
+              "n_points": 8987
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.91,
+              "shift_cm": 0.5,
+              "scale_change_pct": -0.86,
+              "rms_cm_before_after": [
+                1.6,
+                1.3
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 7.0,
+              "n_points": 8987
+            }
+          },
+          {
+            "window": 10,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.12,
+              "shift_cm": 0.8,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                0.6,
+                0.5
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 6.0,
+              "n_points": 11885
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": -0.11,
+              "shift_cm": 0.7,
+              "scale_change_pct": 0.25,
+              "rms_cm_before_after": [
+                0.6,
+                0.5
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 5.0,
+              "n_points": 11885
+            }
+          },
+          {
+            "window": 11,
+            "v4_slice": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.05,
+              "shift_cm": 1.5,
+              "scale_change_pct": 0.0,
+              "rms_cm_before_after": [
+                1.1,
+                0.8
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 4.0,
+              "n_points": 11060
+            },
+            "v4_slice_free_scale": {
+              "accepted": true,
+              "reason": null,
+              "theta_deg": 0.05,
+              "shift_cm": 1.5,
+              "scale_change_pct": -0.52,
+              "rms_cm_before_after": [
+                1.1,
+                0.8
+              ],
+              "inlier_share_before_after": [
+                1.0,
+                1.0
+              ],
+              "condition": 4.0,
+              "n_points": 11060
+            }
+          }
+        ]
+      }
+    }
+  }
+}

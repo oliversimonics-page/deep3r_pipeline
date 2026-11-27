@@ -78,3 +78,20 @@ posegraph:               # C13 (solver decision: scipy.optimize.least_squares, D
   loss: soft_l1             # robust loss of the solver (soft_l1, huber, cauchy or linear)
   loss_scale: 1.0           # in units of sigma
 
+slice_register:          # C12 (limits are plausible, not tuned on the evaluation; DECISIONS.md)
+  map_max_range_m: 5.0      # scan endpoints farther than this do not enter the 2D map
+  field_res_m: 0.02         # distance-field cell size
+  field_max_dist_m: 0.30    # distance field is truncated here (also the outlier cut of the residual)
+  slab_half_m: 0.05         # slice = cloud points within this of the LiDAR plane
+  sigma_theta_deg: 2.0      # prior on the yaw change
+  sigma_t_m: 0.05           # prior on the shift
+  fit_scale: false          # false: the selector's scale is kept (the data outweigh any prior and furniture along walls biases a free scale, see DECISIONS.md)
+  sigma_scale_rel: 0.03     # prior on the scale change when fit_scale is true
+  iterations: 25
+  min_points: 300           # slice points needed to register a window
+  min_inlier_fraction: 0.40 # share of slice points within 10 cm of a map point after the fit
+  max_rms_m: 0.08           # inlier rms after the fit above this: rejected
+  max_theta_deg: 5.0        # a larger yaw change: rejected
+  max_shift_m: 0.15         # a larger shift: rejected
+  max_scale_rel: 0.10       # a larger scale change: rejected
+
