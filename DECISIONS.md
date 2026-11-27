@@ -188,3 +188,6 @@ Consequences: (1) the stripe projection uses the static TF pitch while the real 
 - Licences: Depth Anything V2 Large and facebook/map-anything CC-BY-NC-4.0; Depth Anything V2 Small and facebook/map-anything-apache Apache-2.0 (checked via the Hugging Face API 2026-11-26); MapAnything code Apache-2.0; VGGT-Omega CC-BY-NC.
 - v2 gate: both baselines ran and are saved in the C3 format; question answered; licences recorded -> C10 closed, so is v2 (C8, C9, C10, C11), pending the user's visual sign-off of C8.
 - Limits: one scene type, per-sector hold-out is spatial but the sectors see the same room; the Depth Anything model is the Large relative-depth one (the metric variants were not tried); MapAnything ran at 518x294 with the stripe as sparse depth (the API has no separate sparse format).
+
+## 2026-11-27 - C8 visual sign-off
+User reviewed `reports/c08_overlays/random20.jpg` and `random20_good_vs_wrong.jpg`: "nagyjából így van" (roughly as described: kept pairs mostly on the right surface, about one in five to six wrong, absorbed by the robust median). C8's visual-review gate item is accepted. *Decided by:* user. *Affects:* C8, v2 gate.
