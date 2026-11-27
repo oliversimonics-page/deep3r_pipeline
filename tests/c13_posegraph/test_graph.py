@@ -4,7 +4,7 @@ from scipy.spatial.transform import Rotation
 
 from d3p.c13_posegraph import GraphWindow, optimize, overlap_points
 
-P = {"sigma_pos_m": 0.05, "sigma_rot_deg": 2.0, "sigma_pt_rel": 0.04, "scale_prior_floor_rel": 0.0, "overlap_step_px": 16, "overlap_max_points": 400, "max_nfev": 80, "loss": "soft_l1", "loss_scale": 1.0}
+P = {"sigma_pos_m": 0.05, "sigma_rot_deg": 2.0, "sigma_pt_rel": 0.04, "scale_prior_floor_rel": 0.0, "overlap_step_px": 16, "overlap_max_points": 400, "sigma_slice_m": 0.03, "slice_max_points": 400, "max_nfev": 80, "loss": "soft_l1", "loss_scale": 1.0}
 
 
 def rot(deg, axis):
@@ -168,3 +168,68 @@ def test_config_section_is_valid():
     from d3p.common.config import load_config
     cfg = load_config(Path(__file__).resolve().parents[2] / "configs" / "pipeline.yaml")
     assert cfg["posegraph"]["loss"] in ("soft_l1", "huber", "cauchy", "linear") and cfg["posegraph"]["sigma_pos_m"] > 0
+
+
+def slice_world(n=4, distort_deg=(0.0, 0.0, 0.0, 0.0), seed=3, m=300):
+    """A World plus wall points at the LiDAR height (the slice) seen by every window and a distance field of the true walls; the model points of window i are rotated about
+    their centroid by distort_deg[i] about z (a window-specific model error that moves slice and overlap points alike)."""
+    from d3p.c12_slice_register import DistanceField
+    w = World(n=n, seed=seed)
+    r = np.random.default_rng(seed + 10)
+    x1 = n * 1.5 * 0.7 + 1.5
+    walls = [(np.array([-1.0, -2.0]), np.array([x1, -2.0])), (np.array([-1.0, 2.0]), np.array([x1, 2.0])), (np.array([-1.0, -2.0]), np.array([-1.0, 2.0])), (np.array([x1, -2.0]), np.array([x1, 2.0]))]
+    dense = np.vstack([a + r.uniform(0, 1, (4000, 1)) * (b - a) for a, b in walls])
+    field = DistanceField(dense, 0.02, 0.30)
+    slice_w = []
+    for i in range(n):
+        a, b = walls[i % 2]
+        pts = np.vstack([a + r.uniform(0, 1, (m // 2, 1)) * (b - a), walls[2][0] + r.uniform(0, 1, (m // 2, 1)) * (walls[2][1] - walls[2][0])])
+        slice_w.append(np.c_[pts, np.full(len(pts), 0.122)])
+    w.field, w.slice_w, w.distort = field, slice_w, distort_deg
+    return w
+
+
+def slice_model_points(w, i):
+    X = w.to_model(i, w.slice_w[i])
+    c = X.mean(axis=0)
+    return c + (X - c) @ rot(w.distort[i], [0, 0, 1]).T
+
+
+def test_slice_factor_pulls_windows_onto_the_map_walls():
+    w = slice_world()
+    wins = w.windows(pos_noise=0.04, rot_noise_deg=1.0)
+    for i, win in enumerate(wins):
+        win.slice_xyz = slice_model_points(w, i)
+    ov = w.overlaps(noise_rel=0.01)
+
+    def wall_dist(sims):
+        return np.mean([np.median(w.field.lookup((sims[i][0] * wins[i].slice_xyz @ sims[i][1].T + sims[i][2])[:, :2])[0]) for i in range(4)])
+    without = optimize(wins, ov, P)
+    with_slice = optimize(wins, ov, {**P, "sigma_slice_m": 0.02}, w.field)
+    assert wall_dist(with_slice["sim3"]) < 0.5 * wall_dist(without["sim3"])
+
+
+def test_slice_anchor_limits_the_damage_of_window_specific_model_errors():
+    w = slice_world(distort_deg=(1.5, -1.5, 1.0, -1.0))
+    wins = w.windows(pos_noise=0.02)
+    for i, win in enumerate(wins):
+        win.slice_xyz = slice_model_points(w, i)
+    ov = w.overlaps()
+    for o in ov:                                                                          # the overlap points carry the same window-specific distortions
+        for key, i in (("X_a", o["a"]), ("X_b", o["b"])):
+            X = o[key]
+            c = X.mean(axis=0)
+            o[key] = c + (X - c) @ rot(w.distort[i], [0, 0, 1]).T
+
+    def slice_err(sims):
+        return np.mean([np.median(np.linalg.norm((sims[i][0] * wins[i].slice_xyz @ sims[i][1].T + sims[i][2]) - w.slice_w[i], axis=1)) for i in range(4)])
+    overlap_only = optimize(wins, ov, P)
+    anchored = optimize(wins, ov, P, w.field)
+    assert slice_err(anchored["sim3"]) < slice_err(overlap_only["sim3"])
+
+
+def test_config_has_the_slice_factor_keys():
+    from pathlib import Path
+    from d3p.common.config import load_config
+    cfg = load_config(Path(__file__).resolve().parents[2] / "configs" / "pipeline.yaml")
+    assert cfg["posegraph"]["sigma_slice_m"] > 0 and cfg["posegraph"]["slice_max_points"] > 0

@@ -22,7 +22,7 @@ SCHEMA = {
                "narrow_spread": float, "bootstrap_n": int},
     "placement": {"conf_quantile": float, "max_point_range_m": float, "min_point_range_m": float},
     "selector": {"tau_rel": float, "hysteresis_rel": float, "floor_a_rel": float, "floor_b_rel": float, "disagree_choice": str, "max_held": int, "held_sigma_add_rel": float},
-    "posegraph": {"sigma_pos_m": float, "sigma_rot_deg": float, "sigma_pt_rel": float, "scale_prior_floor_rel": float, "overlap_step_px": int, "overlap_max_points": int, "max_nfev": int, "loss": str, "loss_scale": float},
+    "posegraph": {"sigma_pos_m": float, "sigma_rot_deg": float, "sigma_pt_rel": float, "scale_prior_floor_rel": float, "overlap_step_px": int, "overlap_max_points": int, "sigma_slice_m": float, "slice_max_points": int, "max_nfev": int, "loss": str, "loss_scale": float},
     "slice_register": {"map_max_range_m": float, "field_res_m": float, "field_max_dist_m": float, "slab_half_m": float, "sigma_theta_deg": float, "sigma_t_m": float, "fit_scale": bool, "sigma_scale_rel": float,
                        "iterations": int, "min_points": int, "min_inlier_fraction": float, "max_rms_m": float, "max_theta_deg": float, "max_shift_m": float, "max_scale_rel": float},
     "evaluation": {"slab_half_m": float, "min_range_m": float, "tolerance": float, "floor_tol_m": float, "bootstrap_n": int},

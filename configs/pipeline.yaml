@@ -74,6 +74,8 @@ posegraph:               # C13 (solver decision: scipy.optimize.least_squares, D
   scale_prior_floor_rel: 0.0  # extra relative sigma added to the selector's sigma in the scale prior
   overlap_step_px: 16       # pixel grid of the overlap points
   overlap_max_points: 400   # per window pair (random, seeded)
+  sigma_slice_m: 0.03       # slice factor: distance of a slice point from the nearest map point (needs the 2D map; C12)
+  slice_max_points: 400     # slice points per window used by the factor (random, seeded)
   max_nfev: 60
   loss: soft_l1             # robust loss of the solver (soft_l1, huber, cauchy or linear)
   loss_scale: 1.0           # in units of sigma

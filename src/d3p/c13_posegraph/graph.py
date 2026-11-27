@@ -3,7 +3,9 @@ shift of the placed centre c). Factors (all robust, weights in the config):
   * robot pose, per keyframe of a window: the placed model camera centre and rotation against the robot's camera pose (SLAM x extrinsic), soft;
   * overlap, per pair of windows that share keyframes: the two placements of the same pixel (model-frame points of both windows, same frame and pixel) must coincide, residual relative to the range
     measured with the current scales (otherwise collapsing all scales to zero would make every overlap residual vanish);
-  * scale prior (optional, per window): log s against the scale chosen by the selector, with its uncertainty.
+  * scale prior (optional, per window): log s against the scale chosen by the selector, with its uncertainty;
+  * slice (optional, per window, needs a distance field of the 2D map): the placed xy of the window's slice points (model-frame points that lie in the LiDAR slab under the initial placement)
+    must lie on the map walls: residual = truncated distance to the nearest map point (C12's distance field) / sigma_slice_m. This is the LiDAR anchor the other factors lack.
 No smoothness factor between window scales: every window has its own model normalisation, the scales legitimately differ by a factor of 2 between neighbours. The robot-pose factors anchor the
 frame, so no gauge fixing is needed."""
 
@@ -22,6 +24,7 @@ class GraphWindow:
     robot_c2w: np.ndarray            # (S,4,4) camera-to-world in the map frame (robot pose x extrinsic)
     init: tuple                      # (s0, R0, t0): p_map = s0 R0 p_model + t0
     scale_prior: tuple = None        # (s, sigma_rel) or None
+    slice_xyz: np.ndarray = None     # (M,3) model-frame points of the LiDAR slice (optional)
     cm: np.ndarray = field(init=False)
     c0: np.ndarray = field(init=False)
 
@@ -38,7 +41,7 @@ def _sim3(w, x):
     return s, R, c - s * R @ w.cm
 
 
-def _residuals(x, wins, overlaps, p):
+def _residuals(x, wins, overlaps, p, field=None):
     sims = [_sim3(w, x[7 * i:7 * i + 7]) for i, w in enumerate(wins)]
     out, kinds = [], []
     for w, (s, R, t) in zip(wins, sims):
@@ -48,6 +51,8 @@ def _residuals(x, wins, overlaps, p):
         out.append((dR.as_rotvec() / np.radians(p["sigma_rot_deg"])).ravel())
         if w.scale_prior is not None:
             out.append(np.array([np.log(s / w.scale_prior[0]) / max(w.scale_prior[1], 1e-6)]))
+        if field is not None and w.slice_xyz is not None:
+            out.append(field.lookup((s * np.asarray(w.slice_xyz) @ R.T + t)[:, :2])[0] / p["sigma_slice_m"])
     for o in overlaps:
         ia, ib = o["ia"], o["ib"]
         sa, Ra, ta = sims[ia]
@@ -58,12 +63,12 @@ def _residuals(x, wins, overlaps, p):
     return np.concatenate(out)
 
 
-def _sparsity(wins, overlaps, n_res):
+def _sparsity(wins, overlaps, n_res, field=None):
     """Jacobian sparsity: which window variables each residual block depends on."""
     S = lil_matrix((n_res, 7 * len(wins)), dtype=int)
     row = 0
     for i, w in enumerate(wins):
-        n = len(w.model_c2w) * 3 * 2 + (1 if w.scale_prior is not None else 0)
+        n = len(w.model_c2w) * 3 * 2 + (1 if w.scale_prior is not None else 0) + (len(w.slice_xyz) if field is not None and w.slice_xyz is not None else 0)
         S[row:row + n, 7 * i:7 * i + 7] = 1
         row += n
     for o in overlaps:
@@ -74,20 +79,20 @@ def _sparsity(wins, overlaps, n_res):
     return S
 
 
-def optimize(windows, overlaps, p):
+def optimize(windows, overlaps, p, field=None):
     """windows: list of GraphWindow; overlaps: list of dicts a, b (window ids), X_a, X_b (N,3 model-frame points of the SAME pixels in window a and b), r_a, r_b (N,) their distances from the camera in MODEL units;
-    p: the 'posegraph' config section. Returns dict: sim3 {id: (s, R, t)}, cost_before, cost_after, per_window (scale change in %, rotation in deg, centre shift in cm), nfev, status."""
+    p: the 'posegraph' config section; field: DistanceField of the 2D map (C12) or None (then the slice factor is off). Returns dict: sim3 {id: (s, R, t)}, cost_before, cost_after, per_window (scale change in %, rotation in deg, centre shift in cm), nfev, status."""
     idx = {w.id: i for i, w in enumerate(windows)}
     ov = [{**o, "ia": idx[o["a"]], "ib": idx[o["b"]]} for o in overlaps]
     x0 = np.zeros(7 * len(windows))
-    r0 = _residuals(x0, windows, ov, p)
-    sol = least_squares(_residuals, x0, args=(windows, ov, p), jac_sparsity=_sparsity(windows, ov, len(r0)), loss=p["loss"], f_scale=p["loss_scale"], max_nfev=p["max_nfev"], x_scale="jac")
+    r0 = _residuals(x0, windows, ov, p, field)
+    sol = least_squares(_residuals, x0, args=(windows, ov, p, field), jac_sparsity=_sparsity(windows, ov, len(r0), field), loss=p["loss"], f_scale=p["loss_scale"], max_nfev=p["max_nfev"], x_scale="jac")
     sims = {w.id: _sim3(w, sol.x[7 * i:7 * i + 7]) for i, w in enumerate(windows)}
     rows = []
     for i, w in enumerate(windows):
         x = sol.x[7 * i:7 * i + 7]
         rows.append({"window": w.id, "scale_change_pct": float(100 * (np.exp(x[0]) - 1)), "rotation_deg": float(np.degrees(np.linalg.norm(x[1:4]))), "centre_shift_cm": float(100 * np.linalg.norm(x[4:7]))})
-    return {"sim3": sims, "cost_before": float(0.5 * np.sum(r0 ** 2)), "cost_after": float(sol.cost) if p["loss"] == "linear" else float(0.5 * np.sum(_residuals(sol.x, windows, ov, p) ** 2)),
+    return {"sim3": sims, "cost_before": float(0.5 * np.sum(r0 ** 2)), "cost_after": float(sol.cost) if p["loss"] == "linear" else float(0.5 * np.sum(_residuals(sol.x, windows, ov, p, field) ** 2)),
             "per_window": rows, "nfev": int(sol.nfev), "status": int(sol.status)}
 
 
