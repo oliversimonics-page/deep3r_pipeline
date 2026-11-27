@@ -66,3 +66,15 @@ selector:                # C11 (tau from the C9 disagreement histogram: 28 of 30
   disagree_choice: A        # which scale wins on disagreement: A (plan: robot moved, no slip signal exists) or B
   max_held: 2               # consecutive windows without any valid scale that may reuse the previous one; the next is dropped
   held_sigma_add_rel: 0.10  # relative uncertainty added (in quadrature) per held window
+
+posegraph:               # C13 (solver decision: scipy.optimize.least_squares, DECISIONS.md; the weights are plausible noise levels, not tuned on the evaluation)
+  sigma_pos_m: 0.05         # robot-pose factor: camera-centre position (observed fit residual 1-5 cm)
+  sigma_rot_deg: 2.0        # robot-pose factor: camera rotation (observed residual 1-3 deg)
+  sigma_pt_rel: 0.04        # overlap factor: distance of the two placements of the same pixel, relative to its range
+  scale_prior_floor_rel: 0.0  # extra relative sigma added to the selector's sigma in the scale prior
+  overlap_step_px: 16       # pixel grid of the overlap points
+  overlap_max_points: 400   # per window pair (random, seeded)
+  max_nfev: 60
+  loss: soft_l1             # robust loss of the solver (soft_l1, huber, cauchy or linear)
+  loss_scale: 1.0           # in units of sigma
+
